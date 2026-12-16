@@ -217,6 +217,11 @@ main.wrap{max-width:none;margin:0;padding:36px 48px 64px 280px}
 .group.kvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0}.group.kvgrid .kv:nth-child(2)::before{display:none}.group.kvgrid .kv:nth-child(odd){border-right:.5px solid var(--sep)}
 }
 @media(min-width:1440px){#view{max-width:1320px}.view:not(.narrow) .view-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tabs .dxs,.tabs .bdg{display:none}
+@media(min-width:1024px){.tabs{overflow-y:auto}.tabs .dxs{display:block}.tabs .mx{display:none!important}
+.dxs h4{font-size:12px;text-transform:uppercase;color:var(--mut);margin:20px 12px 6px;letter-spacing:.03em;font-weight:600}
+.dxs button{display:flex}.tabs button{white-space:nowrap;text-align:left}.tabs .bdg{display:inline-block;margin-left:auto;background:var(--red);color:#fff;font-size:12px;line-height:18px;min-width:20px;text-align:center;border-radius:99px;padding:0 6px;font-weight:600}
+.tabs .bdg.o{background:var(--org)}.d-hideback .view .back{display:none}}
 .gate{text-align:center;display:grid;justify-items:center;padding:8px 0 4px}.gate .lede{max-width:420px}
 .signed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;margin-top:16px}.signed b{display:block}.signed small{color:var(--mut);font-size:14px}.signed svg{width:22px;height:22px}
 .chkrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;font-size:16px;position:relative;cursor:pointer}.chkrow input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
@@ -937,6 +942,28 @@ function sectionize(){const v=$('#view .view');if(!v)return;const nar=NARROW.inc
   if(secs.length>=2)secs.forEach(x=>x.classList.add('col'));
   v.querySelectorAll(':scope>.group').forEach(g=>{const k=g.children;if(k.length>4&&[...k].every(x=>x.classList.contains('kv')))g.classList.add('kvgrid')});}
 const _r3=render;render=function(){_r3();sectionize()};
+
+const DESK={
+ hr:{hide:['more'],secs:[['People tools',[['prob','Probation','cal'],['hpol','Policies','doc'],['tpls','Letter templates','mail'],['hletters','Letter requests','mail'],['gratuity','End-of-service','list']]],['Company',[['company','Company documents','bld'],['scan','Scan a document','scan'],['email','Reminder emails','mail'],['kyc','Compliance & KYC','shield'],['more','Settings','id']]]]},
+ mgr:{hide:[],secs:[['My stuff',[['eleave','My leave','cal'],['edocs','My documents','id'],['letters','Letters','mail'],['mypol','Policies','doc'],['myrefl','My reflections','list']]]]},
+ emp:{hide:['emore'],secs:[['My stuff',[['edocs','My documents','id'],['letters','Letters','mail'],['mypol','Policies','doc'],['myrefl','My reflections','list'],['emore','My details','id']]]]}
+};
+const isDesk=()=>matchMedia('(min-width:1024px)').matches;
+function badges(){const me=meP()?.id,b={};
+  if(R=='hr'){b.leave=S.leave.filter(l=>l.status=='pending').length;b.hletters=S.letters.filter(l=>l.status=='requested').length;b.prob=[S.staff.filter(p=>p.prob&&p.prob.status!='confirmed'&&days(p.prob.end)<=30).length,'o'];b.hpol=[S.staff.filter(x=>x.status!='left'&&todoP(x.id).length).length,'o'];b.dash=S.docs.filter(d=>st(d.exp)=='red').length}
+  if(R=='mgr'){b.leave=LV().filter(l=>l.status=='pending').length;b.mypol=todoP(me).length}
+  if(R=='emp'){b.mypol=todoP(me).length;b.tasks=[S.tasks.filter(t=>t.who==me&&t.status!='done').length,'o']}
+  return b}
+const bdg=x=>{const [n,c]=Array.isArray(x)?x:[x,''];return n?`<span class="bdg ${c}">${n}</span>`:''};
+function deskNav(){const w=$('#nav .wrap');if(!w)return;const d=DESK[R],b=badges();
+  w.querySelectorAll(':scope>button').forEach(x=>{x.classList.toggle('mx',d.hide.includes(x.dataset.v));x.querySelector('.bdg')?.remove();if(b[x.dataset.v])x.insertAdjacentHTML('beforeend',bdg(b[x.dataset.v]))});
+  w.querySelector('.dxs')?.remove();
+  w.insertAdjacentHTML('beforeend',`<div class="dxs">${d.secs.map(([h,items])=>`<h4>${h}</h4>${items.map(([v,l,ic])=>`<button data-v="${v}"><svg viewBox="0 0 24 24" fill="currentColor">${ICON[ic]}</svg>${esc(l)}${bdg(b[v])}</button>`).join('')}`).join('')}</div>`);
+  if(isDesk()){const hit=w.querySelector(`.dxs [data-v="${V}"]`);if(hit){w.querySelectorAll('button').forEach(x=>x.setAttribute('aria-current','false'));hit.setAttribute('aria-current','page')}
+    document.body.classList.toggle('d-hideback',!!hit||['hpolicy','compose','policy'].includes(V)&&false)}else document.body.classList.remove('d-hideback');
+}
+const _r4=render;render=function(){_r4();deskNav()};
+let wasDesk=isDesk();addEventListener('resize',()=>{if(isDesk()!==wasDesk){wasDesk=isDesk();render()}});
 
 render();
 }
