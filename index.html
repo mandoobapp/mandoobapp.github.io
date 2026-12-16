@@ -881,7 +881,7 @@ policy(){
   p.man?'':`<p class="note">This policy is for reference. No signature needed.</p>`}`;
 },
 hpol(){
-  return `<div class="hdr"><div>${BACK('more','More')}<h1 class="lt">Policies</h1><p class="lede">${S.policies.filter(p=>p.man).length} need a signature from everyone</p></div><button class="plus" id="addpol" aria-label="Add policy" style="margin-top:46px">${PLUS}</button></div>
+  return `${BACK('more','More')}<div class="hdr"><div><h1 class="lt">Policies</h1><p class="lede">${S.policies.filter(p=>p.man).length} need a signature from everyone</p></div><button class="plus" id="addpol" aria-label="Add policy">${PLUS}</button></div>
   <div class="group">${S.policies.map(p=>{const {n,s}=polStats(p);return `<button class="item" data-hpol="${p.id}">${tile('doc',p.man?(s==n?'grn':'org'):'acc')}<span><span class="t">${esc(p.t)}</span><span class="s">${p.man?`${s} of ${n} signed`:'For reference'} · v${p.ver}</span>${p.man?`<span class="bar"><i style="width:${Math.round(s/n*100)}%"></i></span>`:''}</span><span class="tr">${p.man?`${Math.round(s/n*100)}%`:''}${CHEV}</span></button>`}).join('')}</div>`;
 },
 hpolicy(){
