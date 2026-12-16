@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mandoob</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mandoob"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0E8F6B">
-<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker, viewable as HR, a line manager or an employee. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
+<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker, viewable as HR, a line manager or an employee, plus tasks, payslips, daily reflections, probation tracking, HR letter templates and a KYC record. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#86868b,#98989d);--sep:light-dark(rgb(60 60 67/.14),rgb(84 84 88/.5));--blue:light-dark(#0E8F6B,#2FC08F);--red:light-dark(#ff3b30,#ff453a);--org:light-dark(#ff9500,#ff9f0a);--grn:light-dark(#12A57A,#34D399);--bar:light-dark(rgb(249 249 249/.78),rgb(22 22 23/.78));--sh:light-dark(0 1px 2px rgb(0 0 0/.04),0 0 0 transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -95,7 +95,7 @@ main{padding:28px 0 calc(120px + env(safe-area-inset-bottom))}
 <button data-v="leave"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2.5a1 1 0 011 1V5h8V3.5a1 1 0 112 0V5h.5A2.5 2.5 0 0121 7.5v11a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 18.5v-11A2.5 2.5 0 015.5 5H6V3.5a1 1 0 011-1z"/><path d="M8 13.2l2.6 2.6L16 10.6" fill="none" stroke="var(--bar)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Leave</button>
 <button data-v="lists"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="16" height="18" rx="3"/><g fill="none" stroke="var(--bar)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8.5l1.2 1.2 2-2.2M13 8.8h4M7.5 14l1.2 1.2 2-2.2M13 14.3h4"/></g></svg>Checklists</button>
 <button data-v="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9.5"/><g fill="var(--bar)"><circle cx="7.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16.5" cy="12" r="1.6"/></g></svg>More</button>
-</template><nav hidden><div></div></nav>
+<button data-v="tasks"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="16" rx="3"/><g fill="var(--bar)"><rect x="6" y="7.5" width="5" height="2.6" rx="1.3"/><rect x="6" y="11.7" width="8" height="2.6" rx="1.3"/><rect x="6" y="15.9" width="3.5" height="2.2" rx="1.1"/></g><circle cx="16.5" cy="8.8" r="1.6" fill="var(--bar)"/></svg>Tasks</button><button data-v="pay"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="6" width="19" height="12.5" rx="2.6"/><circle cx="12" cy="12.25" r="3" fill="var(--bar)"/><circle cx="6.2" cy="12.25" r="1" fill="var(--bar)"/><circle cx="17.8" cy="12.25" r="1" fill="var(--bar)"/></svg>Payslips</button></template><nav hidden><div></div></nav>
 
 <style>
 .samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -167,7 +167,7 @@ main{padding:28px 0 calc(120px + env(safe-area-inset-bottom))}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:light-dark(rgb(118 118 128/.12),rgb(118 118 128/.24));border-radius:10px;padding:2px;margin:14px 0 4px}
 .seg button{min-height:34px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.12)}
-.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:13px 16px;position:relative;font-size:16px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;padding:13px 16px;position:relative;font-size:16px}
 .kv+.kv::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid var(--sep)}
 .kv span:first-child{color:var(--mut)}.kv span:last-child{text-align:right}
 .bar{height:6px;border-radius:3px;background:var(--card2);overflow:hidden;margin-top:6px}
@@ -194,6 +194,18 @@ main{padding:28px 0 calc(120px + env(safe-area-inset-bottom))}
 .lrow .acts{margin-left:50px}.lrow .s{white-space:normal}
 .note{font-size:13px;color:var(--mut);margin:8px 16px 0}
 .field textarea{border:0;background:transparent;width:100%;font:inherit;resize:none}
+
+.paper{background:#fff;color:#1d1d1f;border-radius:14px;padding:22px 20px;font-size:15px;line-height:1.55;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.paper p{margin:0 0 12px}.paper .lh{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e5e5ea;padding-bottom:12px;margin-bottom:14px}.paper .lh svg{width:36px;height:36px}.paper .lh small{display:block;color:#86868b;font-size:12px}
+.paper .dt{color:#86868b;font-size:13px}.paper .sub2{font-weight:700;font-size:17px}.paper .sm{font-size:12px;color:#86868b;margin:16px 0 0}
+.trow{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px 10px 0;position:relative;min-height:60px}
+.trow+.trow::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid var(--sep)}
+.tbar{align-self:stretch;border-radius:0 3px 3px 0}.tmain .t{display:block;font-weight:500}.tmain .s{display:block;font-size:14px;color:var(--mut)}
+.tside{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.tst{min-height:30px;padding:0 10px;border-radius:6px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}.tpri{font-size:12px;font-weight:600}
+.stpick{display:grid;gap:8px;margin:8px 0}.stpick button{color:#fff;font-weight:600;border-radius:12px;min-height:50px;border:3px solid transparent}.stpick button[aria-pressed=true]{border-color:var(--ink)}
+.rcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border-radius:16px;padding:14px 16px;margin-top:10px;box-shadow:var(--sh)}
+.rcard b{display:block;font-weight:600}.rcard small{display:block;color:var(--mut);font-size:14px}
+.field textarea{font-size:16px;color:var(--ink);padding:4px 0 8px}
 </style>
 <script>
 {
@@ -239,11 +251,11 @@ function seed(){
 }
 const KEY='mandoob-demo-v2';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.v!==2)S=seed();
+if(!S||!(S.v>=2))S=seed();
 if(!S.letters)S.letters=[{id:'r1',who:'s1',type:'Salary certificate',purpose:'Bank loan application',status:'ready',on:ds(-6)},{id:'r2',who:'s3',type:'No objection certificate (NOC)',purpose:'Driving licence',status:'requested',on:ds(-1)}];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let R='hr';try{R=localStorage.getItem('mandoob-role')||'hr'}catch(e){}
-const PERSONA={hr:'s10',mgr:'s0',emp:'s1'};
+const PERSONA={hr:'s10',mgr:'s0',emp:'s5'};
 const meP=()=>person(PERSONA[R]);
 const teamIds=()=>{const m=meP();return S.staff.filter(p=>m&&p.mgr==m.name).map(p=>p.id)};
 const inScope=id=>R=='hr'||teamIds().includes(id);
@@ -420,7 +432,7 @@ function form(v,ai){const c=ai?' class="field ai"':' class="field"';return `<for
  <button class="cta" type="submit">Save document</button></form>`}
 
 function render(){
-  drawNav();const tabOf={person:R=='mgr'?'team':'people',list:'lists',company:'more',scan:'more',email:'more',gratuity:'more',hletters:'more',edocs:R=='mgr'?'ehome':'edocs',eleave:R=='mgr'?'ehome':'eleave',letters:R=='mgr'?'ehome':'letters'};
+  drawNav();const tabOf={person:R=='mgr'?'team':'people',list:'lists',company:'more',scan:'more',email:'more',gratuity:'more',hletters:'more',edocs:R=='mgr'?'ehome':'emore',eleave:R=='mgr'?'ehome':'eleave',letters:R=='mgr'?'ehome':'emore',myrefl:R=='mgr'?'ehome':'emore',prob:'more',tpls:'more',compose:'more',kyc:'more',hrdoc:R=='hr'?'more':'mdash'};
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==(tabOf[V]||V)?'page':'false'));
   const el=$('#view');el.innerHTML=`<div class="view">${VIEWS[V]()}</div>`;
   if(V=='people')drawPeople('');if(V=='gratuity')calcG();
@@ -526,7 +538,7 @@ document.addEventListener('click',e=>{
   if(b=t.closest('[data-sample]')){runScan(+b.dataset.sample);return}
   if(t.closest('#addp')){addPersonSheet();return}
   if(t.id=='copy'){const txt=document.querySelector('.mail').innerText;navigator.clipboard?.writeText(txt).then(()=>toast('Email copied'),()=>toast('Copy isn’t allowed here'));return}
-  if(t.id=='reset'){S=seed();save();filter='act';go('dash');toast('Demo data reset');return}
+  if(t.id=='reset'){S=upgrade(seed());save();filter='act';go('dash');toast('Demo data reset');return}
 });
 document.addEventListener('input',e=>{if(e.target.id=='q')drawPeople(e.target.value);if(['gs','gl','gb','gu'].includes(e.target.id))calcG()});
 document.addEventListener('change',e=>{if(e.target.id=='ge'){const q=person(e.target.value);if(q){$('#gs').value=q.joined;$('#gb').value=basicOf(q);calcG()}}});
@@ -538,8 +550,8 @@ document.addEventListener('submit',e=>{
   if(d.owner=='co')go('company');else{ptab='docs';go.keep=true;go('person',d.owner)}
 });
 const NAVS={hr:[['dash','Summary','dash'],['people','People','people'],['leave','Leave','leave'],['lists','Checklists','lists'],['more','More','more']],
- mgr:[['mdash','Summary','dash'],['team','Team','people'],['leave','Leave','leave'],['ehome','Me','more']],
- emp:[['ehome','Home','dash'],['edocs','Documents','lists'],['eleave','Leave','leave'],['letters','Letters','more']]};
+ mgr:[['mdash','Summary','dash'],['team','Team','people'],['tasks','Tasks','tasks'],['leave','Leave','leave'],['ehome','Me','more']],
+ emp:[['ehome','Home','dash'],['tasks','Tasks','tasks'],['eleave','Leave','leave'],['pay','Payslips','pay'],['emore','More','more']]};
 const ROLES={hr:['HR admin','Sees everyone, salaries, checklists and settings'],mgr:['Line manager','Sees and approves their own team'],emp:['Employee','Sees only their own information']};
 const NSRC=document.getElementById('navsrc').content;
 let navFor=null;
@@ -609,7 +621,7 @@ ehome(){
 },
 edocs(){
   const m=meP(),docs=sorted(S.docs.filter(d=>d.owner==m.id));
-  return `${R=='mgr'?BACK('ehome','Me'):''}<h1 class="lt">My documents</h1><p class="lede">We’ll remind you before anything expires. Tap a document to send HR a renewed copy.</p><div class="group">${docs.map(d=>docItem(d,false,true)).join('')||'<div class="empty">No documents yet</div>'}</div>`;
+  return `${R=='mgr'?BACK('ehome','Me'):BACK('emore','More')}<h1 class="lt">My documents</h1><p class="lede">We’ll remind you before anything expires. Tap a document to send HR a renewed copy.</p><div class="group">${docs.map(d=>docItem(d,false,true)).join('')||'<div class="empty">No documents yet</div>'}</div>`;
 },
 eleave(){
   const m=meP(),used=usedAnnual(m.id),lv=S.leave.filter(l=>l.who==m.id).sort((a,b)=>b.from.localeCompare(a.from));
@@ -620,7 +632,7 @@ eleave(){
 },
 letters(){
   const m=meP(),mine=S.letters.filter(l=>l.who==m.id).sort((a,b)=>b.on.localeCompare(a.on));
-  return `${R=='mgr'?BACK('ehome','Me'):''}<h1 class="lt">Letters</h1><p class="lede">Request official letters from HR in a few taps.</p>
+  return `${R=='mgr'?BACK('ehome','Me'):BACK('emore','More')}<h1 class="lt">Letters</h1><p class="lede">Request official letters from HR in a few taps.</p>
   <div class="group">${LETTERS.map(t=>`<button class="item" data-ltr="${esc(t)}">${tile('mail','acc')}<span><span class="t">${esc(t)}</span></span><span class="tr">${CHEV}</span></button>`).join('')}</div>
   <h3 class="sec">My requests</h3><div class="group">${mine.map(l=>letterRow(l)).join('')||'<div class="empty">No requests yet</div>'}</div>`;
 },
@@ -638,6 +650,145 @@ document.addEventListener('click',e=>{
 },true);
 if(!NAVS[R])R='hr';
 if(R!='hr')V=NAVS[R][0][0];
+
+/* v3 features */
+const REL=['Spouse','Parent','Sibling','Spouse','Friend','Parent'];
+const ECN=['Sana Khan','Paolo Santos','Rania Haddad','Arjun Nair','Grace Okafor','Wei Zhang','Mona Farouk','Dilani Perera','Khalid Al Zahra','Liza Reyes','Imran Malik','Sarah Fletcher','Nour Mansour'];
+function upgrade(X){
+  if(X.v>=3)return X;
+  X.staff.forEach((p,i)=>{if(!p.ec)p.ec={n:ECN[i]||'—',rel:REL[i%REL.length],ph:`+971 50 000 ${String(1000+i*37).slice(-4)}`}});
+  const set=(id,f)=>{const p=X.staff.find(x=>x.id==id);if(p)f(p)};
+  set('s5',p=>p.joined=ds(-70));set('s7',p=>p.joined=ds(-80));
+  X.staff.forEach(p=>{const end=iso(new Date(parse(p.joined).getTime()+90*864e5));p.prob={end,status:end>=TODAY?'probation':'confirmed'}});
+  X.leave.forEach(l=>{if(l.who=='s5'&&l.from<=TODAY&&l.to>=TODAY)l.who='s6'});
+  X.docs.forEach(d=>{if(d.owner=='s5'&&d.type=='Residence visa')d.exp=ds(18);if(d.owner=='s5'&&d.type=='Emirates ID')d.exp=ds(18)});
+  const T_=(t,who,due,pri,status)=>({id:'t'+X.n++,t,who,by:'s0',due:ds(due),pri,status});
+  X.tasks=[T_('Update supplier price list','s5',2,'High','doing'),T_('Get 3 quotes for forklift service','s5',5,'Medium','todo'),T_('Reconcile November purchase orders','s5',-1,'High','stuck'),T_('Cycle count, aisle B','s4',1,'Medium','doing'),T_('Fix damaged racking report','s4',4,'Low','todo'),T_('Van service booking','s6',3,'Medium','todo'),T_('Deliveries to Al Quoz branch','s7',0,'High','done'),T_('Safety induction for new loader','s4',-2,'Medium','done')];
+  X.refl=[{id:'f'+X.n++,who:'s4',date:TODAY,did:'Finished the aisle A count and sorted 12 damaged pallets.',block:'Forklift 2 still waiting for service.',mood:'Good',read:false},{id:'f'+X.n++,who:'s7',date:TODAY,did:'Completed 9 deliveries, all signed.',block:'',mood:'Great',read:false},{id:'f'+X.n++,who:'s5',date:ds(-1),did:'Sent RFQs to two new suppliers.',block:'Waiting on finance for PO approval.',mood:'Okay',read:true}];
+  X.hrdocs=[{id:'h'+X.n++,on:ds(-2),tpl:'warn1',who:'s6',date:ds(-2),reason:'Arriving late on four occasions in November without notice.',status:'sent'}];
+  X.kycLog=[];X.v=3;return X;
+}
+S=upgrade(S);save();
+const TASKST={todo:['To do','#8e8e93'],doing:['Working on it','#fdab3d'],stuck:['Stuck','#e2445c'],done:['Done','#00c875']};
+const PRI={High:'#e2445c',Medium:'#579bfc',Low:'#9aadbd'};
+const MOODS=['Great','Good','Okay','Tough'];
+const TPL={
+ probconf:['Probation confirmation',p=>[`We are pleased to confirm that you have successfully completed your probation period. Your employment as ${p.role} is confirmed with effect from ${fmt(F.date)}.`,'All other terms of your employment contract remain unchanged. Thank you for your work so far, and we look forward to your continued contribution.']],
+ probext:['Probation extension',p=>[`Following a review of your performance, your probation period as ${p.role} is extended until ${fmt(F.date)}.`,`Reason for the extension: ${F.reason||'—'}`,'Your manager will meet you to agree clear goals for this period. All other terms of your contract remain unchanged.']],
+ warn1:['First written warning',p=>[`This letter is a first written warning regarding the following: ${F.reason||'—'}`,'We expect an immediate and sustained improvement. Your line manager will review progress with you over the coming weeks.','Further issues of this kind may lead to a final written warning or other disciplinary action in line with company policy and applicable law.']],
+ warn2:['Final written warning',p=>[`This letter is a final written warning regarding the following: ${F.reason||'—'}`,'This follows previous warnings on related matters. Any further breach may result in termination of your employment in line with company policy and applicable law.','Please speak to HR if you would like support or wish to respond to this warning.']]
+};
+let F={date:TODAY,reason:''};
+function letterHTML(d){const p=person(d.who);if(!p)return '';const t=TPL[d.tpl];F={date:d.date,reason:d.reason};
+  return `<div class="paper"><div class="lh">${SEAL}<div><b>Al Noor Trading LLC</b><small>Dubai, United Arab Emirates</small></div></div><p class="dt">${fmt(d.on||TODAY)}</p><p><b>${esc(p.name)}</b><br>${esc(p.role)}, ${esc(p.dept)}</p><p class="sub2">${t[0]}</p><p>Dear ${esc(p.name.split(' ')[0])},</p>${t[1](p).map(x=>`<p>${esc(x)}</p>`).join('')}<p>Yours sincerely,</p><p><b>Aisha Malik</b><br>HR, Al Noor Trading LLC</p><p class="sm">Sample template for the demo. Have your HR lead and a lawyer approve the wording before use.</p></div>`}
+const mask=(s,keep)=>s.slice(0,keep)+s.slice(keep,-2).replace(/[0-9A-Z]/g,'•')+s.slice(-2);
+const KYC=S.staff.map((p,i)=>({id:p.id,pass:'S'+String(4100000+i*7331).slice(0,7)+String.fromCharCode(65+i%26),eid:`784-19${80+i%20}-${String(1234567+i*91357).slice(0,7)}-${i%9+1}`}));
+let reveal={};
+function payslips(p){const b=basicOf(p),h=Math.round(b*.5),tr=Math.round(b*.1),out=[];for(let k=1;k<=6;k++){const d=new Date(T.getFullYear(),T.getMonth()-k,1);if(iso(d)<p.joined.slice(0,8)+'01')break;const un=k==3&&p.id=='s5'?Math.round(b/30*2):0;out.push({m:d.toLocaleDateString('en-GB',{month:'long',year:'numeric'}),paid:iso(new Date(d.getFullYear(),d.getMonth(),28)),b,h,tr,un,net:b+h+tr-un})}return out}
+function taskRow(t,showWho){const p=person(t.who),st_=TASKST[t.status],od=t.status!='done'&&t.due<TODAY;
+  return `<div class="trow"><span class="tbar" style="background:${st_[1]}"></span><div class="tmain"><span class="t">${esc(t.t)}</span><span class="s">${showWho&&p?esc(p.name)+' · ':''}<span class="${od?'red':''}">${od?'Overdue · ':''}Due ${t.due==TODAY?'today':fmtS(t.due)}</span></span></div><div class="tside"><button class="tst" data-tst="${t.id}" style="background:${st_[1]}">${st_[0]}</button><span class="tpri" style="color:${PRI[t.pri]}">${t.pri}</span></div></div>`}
+function statusSheet(id){const t=S.tasks.find(x=>x.id==id);if(!t)return;
+  sheet(`<h2>${esc(t.t)}</h2><p class="who">Update the status. ${esc(nm(t.by))} sees changes straight away.</p><div class="stpick">${Object.entries(TASKST).map(([k,[l,c]])=>`<button data-st="${k}" style="background:${c}" aria-pressed="${t.status==k}">${l}</button>`).join('')}</div><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{const b=e.target.closest('[data-st]');if(!b)return;const old=t.status;t.status=b.dataset.st;save();close();render();toast(`Marked “${TASKST[t.status][0]}”`,()=>{t.status=old})},'[data-st][aria-pressed=true]');}
+function taskSheet(){const ids=teamIds();
+  sheet(`<h2>New task</h2><p class="who">Assign work to someone in your team.</p><div class="group"><div class="field"><label for="tt">Task</label><input id="tt" placeholder="e.g. Prepare stock report"></div><div class="field"><label for="tw">Assign to</label><select id="tw">${ids.map(i=>`<option value="${i}">${esc(nm(i))}</option>`).join('')}</select></div><div class="field"><label for="td">Due</label><input id="td" type="date" value="${ds(3)}"></div><div class="field"><label for="tp">Priority</label><select id="tp"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div><p class="note" id="te" style="color:var(--red)"></p><button class="cta" data-ok>Assign task</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{if(!e.target.closest('[data-ok]'))return;const tt=m.querySelector('#tt').value.trim();if(!tt){m.querySelector('#te').textContent='Enter a task first.';return}const t={id:'t'+S.n++,t:tt,who:m.querySelector('#tw').value,by:meP().id,due:m.querySelector('#td').value||TODAY,pri:m.querySelector('#tp').value,status:'todo'};S.tasks.push(t);save();close();render();toast(`Assigned to ${esc(nm(t.who))}`,()=>{S.tasks=S.tasks.filter(x=>x!==t)})},'#tt');}
+function reflSheet(){const m0=meP();
+  sheet(`<h2>Daily reflection</h2><p class="who">Takes a minute. It goes to ${esc(m0.mgr)} when you send it.</p><div class="group"><div class="field" style="grid-template-columns:1fr;align-items:start"><label for="fd">What did you get done today?</label><textarea id="fd" rows="3" placeholder="A few words is fine"></textarea></div><div class="field" style="grid-template-columns:1fr;align-items:start"><label for="fb">Anything blocking you?</label><textarea id="fb" rows="2" placeholder="Optional"></textarea></div></div><h3 class="sec">How was today?</h3><div class="seg" id="fm">${MOODS.map((x,i)=>`<button data-mood="${x}" aria-pressed="${i==1}">${x}</button>`).join('')}</div><p class="note" id="fe" style="color:var(--red)"></p><button class="cta" data-ok>Send to ${esc(m0.mgr.split(' ')[0])}</button><button class="cta alt" data-x>Not now</button>`,(e,m,close)=>{const md=e.target.closest('[data-mood]');if(md){m.querySelectorAll('[data-mood]').forEach(x=>x.setAttribute('aria-pressed',x==md));return}if(!e.target.closest('[data-ok]'))return;const did=m.querySelector('#fd').value.trim();if(!did){m.querySelector('#fe').textContent='Add a line about your day first.';return}const r={id:'f'+S.n++,who:m0.id,date:TODAY,did,block:m.querySelector('#fb').value.trim(),mood:m.querySelector('[data-mood][aria-pressed=true]').dataset.mood,read:false};S.refl=S.refl.filter(x=>!(x.who==m0.id&&x.date==TODAY));S.refl.push(r);save();close();render();toast(`Sent to ${esc(m0.mgr)}`)},'#fd');}
+function reflView(id){const r=S.refl.find(x=>x.id==id);if(!r)return;const p=person(r.who);if(R=='mgr'&&!r.read){r.read=true;save();render()}
+  sheet(`<div style="display:flex;gap:12px;align-items:center">${av(p)}<div><h2>${esc(p.name)}</h2><p class="who" style="margin:2px 0 0">${r.date==TODAY?'Today':fmt(r.date)} · Feeling ${esc(r.mood.toLowerCase())}</p></div></div><h3 class="sec">Done today</h3><div class="group"><p style="margin:0;padding:14px 16px">${esc(r.did)}</p></div>${r.block?`<h3 class="sec">Blockers</h3><div class="group"><p style="margin:0;padding:14px 16px">${esc(r.block)}</p></div>`:''}<button class="cta alt" data-x>Close</button>`,()=>{});}
+function ecSheet(){const p=meP();
+  sheet(`<h2>Emergency contact</h2><p class="who">Who should we call if something happens at work?</p><div class="group"><div class="field"><label for="en">Name</label><input id="en" value="${esc(p.ec.n)}"></div><div class="field"><label for="er">Relationship</label><input id="er" value="${esc(p.ec.rel)}"></div><div class="field"><label for="ep">Phone</label><input id="ep" type="tel" value="${esc(p.ec.ph)}"></div></div><button class="cta" data-ok>Save</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{if(!e.target.closest('[data-ok]'))return;p.ec={n:m.querySelector('#en').value.trim()||'—',rel:m.querySelector('#er').value.trim(),ph:m.querySelector('#ep').value.trim()};save();close();render();toast('Emergency contact updated')},'#en');}
+function probSheet(id){const p=person(id);if(!p)return;
+  sheet(`<div style="display:flex;gap:12px;align-items:center">${av(p)}<div><h2>${esc(p.name)}</h2><p class="who" style="margin:2px 0 0">Probation ends ${fmt(p.prob.end)}</p></div></div><p class="note" style="margin:14px 0">Confirming or extending creates the matching letter from the templates, ready to send to ${esc(p.mgr)}.</p><button class="cta" data-pc="probconf">Confirm employment</button><button class="cta alt" data-pc="probext">Extend probation</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{const b=e.target.closest('[data-pc]');if(!b)return;close();go('compose',b.dataset.pc+':'+p.id)});}
+Object.assign(VIEWS,{
+tasks(){
+  const ids=R=='mgr'?teamIds():[meP().id],all=S.tasks.filter(t=>ids.includes(t.who)),open=all.filter(t=>t.status!='done').length;
+  const grp=['stuck','doing','todo','done'].map(k=>{const l=all.filter(t=>t.status==k).sort((a,b)=>a.due.localeCompare(b.due));return l.length?`<h3 class="sec" style="color:${TASKST[k][1]}">${TASKST[k][0]} · ${l.length}</h3><div class="group">${l.map(t=>taskRow(t,R=='mgr')).join('')}</div>`:''}).join('');
+  return `<div class="hdr"><div><h1 class="lt">Tasks</h1><p class="lede">${R=='mgr'?`${open} open across your team`:`${open} open · from ${esc(meP().mgr)}`}</p></div>${R=='mgr'?`<button class="plus" id="addtask" aria-label="New task">${PLUS}</button>`:''}</div>${grp||'<div class="group"><div class="empty">No tasks yet</div></div>'}<p class="note">Tap a status to change it.</p>`;
+},
+pay(){
+  const p=meP(),ps=payslips(p);
+  return `<h1 class="lt">Payslips</h1><p class="lede">Published by HR each month</p><div class="group">${ps.map((x,i)=>`<button class="item" data-slip="${i}">${tile('doc','acc')}<span><span class="t">${x.m}</span><span class="s">Paid ${fmtS(x.paid)}</span></span><span class="tr"><b>${aed(x.net)}</b>${CHEV}</span></button>`).join('')||'<div class="empty">No payslips yet</div>'}</div><p class="note">Sample figures for the demo.</p>`;
+},
+emore(){
+  const p=meP(),row=(go,ic,t,s)=>`<button class="item" data-go="${go}">${tile(ic,'acc')}<span><span class="t">${t}</span><span class="s">${s}</span></span><span class="tr">${CHEV}</span></button>`;
+  return `<h1 class="lt">More</h1><p class="lede">Your details, documents and letters</p>
+  <h3 class="sec">Emergency contact</h3><div class="group">${[['Name',p.ec.n],['Relationship',p.ec.rel],['Phone',p.ec.ph]].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}</div><button class="cta alt" id="editec">Edit emergency contact</button>
+  <h3 class="sec">My stuff</h3><div class="group">${row('edocs','id','My documents','Expiry dates and renewals')}${row('letters','mail','Letters','Salary certificates, NOCs and more')}${row('myrefl','list','My reflections','What you’ve sent your manager')}</div>`;
+},
+myrefl(){
+  const l=S.refl.filter(r=>r.who==meP().id).sort((a,b)=>b.date.localeCompare(a.date));
+  return `${BACK(R=='mgr'?'ehome':'emore',R=='mgr'?'Me':'More')}<h1 class="lt">My reflections</h1><p class="lede">Sent to ${esc(meP().mgr)}</p><div class="group">${l.map(r=>`<button class="item" data-refl="${r.id}">${tile('list','acc')}<span><span class="t">${r.date==TODAY?'Today':fmt(r.date)}</span><span class="s">${esc(r.did)}</span></span><span class="tr">${esc(r.mood)}${CHEV}</span></button>`).join('')||'<div class="empty">Nothing sent yet</div>'}</div>`;
+},
+prob(){
+  const l=S.staff.filter(p=>p.prob&&p.prob.status!='confirmed').sort((a,b)=>a.prob.end.localeCompare(b.prob.end));
+  return `${BACK('more','More')}<h1 class="lt">Probation</h1><p class="lede">${l.length} people in probation</p><div class="group">${l.map(p=>{const n=days(p.prob.end),c=n<=14?'red':n<=30?'org':'grn',started=p.joined<=TODAY,el=started?Math.min(100,Math.round(span(p.joined,TODAY)/span(p.joined,p.prob.end)*100)):0;return `<button class="item" data-prob="${p.id}">${av(p)}<span><span class="t">${esc(p.name)}</span><span class="s">${p.prob.status=='extended'?'Extended · ':''}Ends ${fmt(p.prob.end)}</span><span class="bar"><i style="width:${el}%"></i></span></span><span class="tr"><span class="pill bg-${c} ${c}">${n<0?'Overdue':n+'d'}</span>${CHEV}</span></button>`}).join('')||'<div class="empty">Nobody is in probation</div>'}</div><p class="note">UAE Labour Law allows a probation period of up to six months. Book the review before the end date.</p>`;
+},
+tpls(){
+  const sent=[...S.hrdocs].sort((a,b)=>b.date.localeCompare(a.date));
+  return `${BACK('more','More')}<h1 class="lt">Letter templates</h1><p class="lede">Create a letter and send it to the line manager.</p><div class="group">${Object.entries(TPL).map(([k,[t]])=>`<button class="item" data-go="compose" data-arg="${k}">${tile('mail','acc')}<span><span class="t">${t}</span></span><span class="tr">${CHEV}</span></button>`).join('')}</div>
+  <h3 class="sec">Sent</h3><div class="group">${sent.map(d=>{const p=person(d.who);return p?`<button class="item" data-hdoc="${d.id}">${av(p)}<span><span class="t">${TPL[d.tpl][0]}</span><span class="s">${esc(p.name)} · to ${esc(p.mgr)} · ${fmtS(d.on||d.date)}</span></span><span class="tr"><span class="pill bg-${d.status=='delivered'?'grn':'org'} ${d.status=='delivered'?'grn':'org'}">${d.status=='delivered'?'Handed over':'With manager'}</span>${CHEV}</span></button>`:''}).join('')||'<div class="empty">Nothing sent yet</div>'}</div>`;
+},
+compose(){
+  const [tpl,pid]=String(arg||'warn1').split(':'),p=person(pid)||S.staff[0],needR=tpl!='probconf';
+  const dflt=tpl=='probext'?iso(new Date(Math.min(parse(p.prob?.end||TODAY).getTime()+60*864e5,parse(p.joined).getTime()+180*864e5))):TODAY;
+  return `${BACK('tpls','Templates')}<h1 class="lt" style="font-size:28px">${TPL[tpl][0]}</h1>
+  <div class="group" style="margin-top:12px"><div class="field"><label for="ce">Employee</label><select id="ce">${S.staff.map(x=>`<option value="${x.id}"${x.id==p.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div class="field"><label for="cd">${tpl=='probext'?'Extended to':'Effective date'}</label><input id="cd" type="date" value="${dflt}"></div>${needR?`<div class="field" style="grid-template-columns:1fr;align-items:start"><label for="cr">${tpl=='probext'?'Reason':'Details of the issue'}</label><textarea id="cr" rows="3" placeholder="Be specific: dates, what happened"></textarea></div>`:''}</div>
+  ${tpl=='probext'?'<p class="note">The total probation, including any extension, must stay within six months.</p>':''}
+  <h3 class="sec">Preview</h3><div id="cprev"></div>
+  <button class="cta" data-send="${tpl}">Send to ${esc(p.mgr)}</button>`;
+},
+hrdoc(){
+  const d=S.hrdocs.find(x=>x.id==arg);if(!d)return VIEWS[R=='hr'?'tpls':'mdash']();const p=person(d.who);
+  return `${R=='hr'?BACK('tpls','Templates'):BACK('mdash','Summary')}<h1 class="lt" style="font-size:28px">${TPL[d.tpl][0]}</h1><p class="lede">For ${esc(p.name)} · from HR · ${fmt(d.on||d.date)}</p>${letterHTML(d)}
+  ${R=='mgr'&&d.status!='delivered'?`<button class="cta" data-deliv="${d.id}">Mark as handed to ${esc(p.name.split(' ')[0])}</button><p class="note">Hand it over in person, then tap this so HR knows it’s done.</p>`:`<p class="note">${d.status=='delivered'?'Handed to the employee by their manager.':'Waiting for the manager to hand it over.'}</p>`}`;
+},
+kyc(){
+  const r=k=>reveal[k];
+  return `${BACK('more','More')}<h1 class="lt">Compliance &amp; KYC</h1><p class="lede">Admins only. Every time an ID number is shown, it’s logged.</p>
+  <h3 class="sec">Company</h3><div class="group">${[['Legal name','Al Noor Trading LLC'],['Trade licence no.','SAMPLE-812345'],['Issued by','Dubai Department of Economy and Tourism'],['Licence expiry',fmt(S.docs.find(d=>d.owner=='co'&&d.type=='Trade licence')?.exp||TODAY)],['Tax registration (TRN)','100 0000 0000 003'],['Shareholders','Tom Fletcher 60%, Fatima Al Zahra 40%'],['Ultimate beneficial owners','Tom Fletcher, Fatima Al Zahra'],['Authorised signatory','Tom Fletcher']].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}</div>
+  <h3 class="sec">Employee identity records</h3><div class="group">${S.staff.map(p=>{const k=KYC.find(x=>x.id==p.id);if(!k)return '';return `<div class="lrow"><div class="item">${av(p)}<span><span class="t">${esc(p.name)}</span><span class="s">Passport ${r(p.id)?k.pass:mask(k.pass,1)} · ID ${r(p.id)?k.eid:mask(k.eid,4)}</span></span><span class="tr"><button class="link" data-rev="${p.id}">${r(p.id)?'Hide':'Show'}</button></span></div></div>`}).join('')}</div>
+  <h3 class="sec">Access log</h3><div class="group">${S.kycLog.slice(-8).reverse().map(x=>`<div class="kv"><span>${esc(x.by)} viewed ${esc(nm(x.who))}</span><span>${esc(x.at)}</span></div>`).join('')||'<div class="empty">No one has viewed ID numbers yet</div>'}</div>
+  <p class="note">All numbers here are made up. In the real app, ID numbers are encrypted, visible to admins only, and every view is recorded.</p>`;
+}
+});
+/* hook existing views */
+const _dash=VIEWS.dash,_mdash=VIEWS.mdash,_ehome=VIEWS.ehome,_more=VIEWS.more,_person=VIEWS.person;
+VIEWS.dash=function(){const h=_dash(),due=S.staff.filter(p=>p.prob&&p.prob.status!='confirmed'&&days(p.prob.end)<=30).length,lr=S.letters.filter(l=>l.status=='requested').length;
+  return h.replace('</button></div>\n  <h3 class="sec">Off today</h3>',`</button><button class="tile2" data-go="prob"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.cal}</svg></i><b>${due}</b><span>Probation review${due==1?'':'s'} due</span></button><button class="tile2" data-go="hletters"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.mail}</svg></i><b>${lr}</b><span>Letter request${lr==1?'':'s'}</span></button></div>\n  <h3 class="sec">Off today</h3>`)};
+VIEWS.more=function(){const row=(go,ic,t,s)=>`<button class="item" data-go="${go}">${tile(ic,'acc')}<span><span class="t">${t}</span><span class="s">${s}</span></span><span class="tr">${CHEV}</span></button>`;
+  return _more().replace('<h3 class="sec">Company</h3>',`<h3 class="sec">People tools</h3><div class="group">${row('prob','cal','Probation','Reviews, confirmations, extensions')}${row('tpls','mail','Letter templates','Warnings, probation letters')}${row('kyc','shield','Compliance &amp; KYC','Admin only · access logged')}</div><h3 class="sec">Company</h3>`)};
+VIEWS.mdash=function(){const ids=teamIds(),rf=S.refl.filter(r=>ids.includes(r.who)&&r.date==TODAY),hd=S.hrdocs.filter(d=>ids.includes(d.who)&&d.status!='delivered');
+  const add=`${hd.length?`<h3 class="sec">From HR</h3><div class="group">${hd.map(d=>{const p=person(d.who);return `<button class="item" data-hdoc="${d.id}">${tile('mail','org')}<span><span class="t">${TPL[d.tpl][0]}</span><span class="s">For ${esc(p.name)} · to hand over</span></span><span class="tr">${CHEV}</span></button>`}).join('')}</div>`:''}
+  <h3 class="sec">Today’s reflections · ${rf.length} of ${ids.length}</h3><div class="group">${rf.map(r=>{const p=person(r.who);return `<button class="item" data-refl="${r.id}">${av(p)}<span><span class="t">${esc(p.name)}${r.read?'':' <span class="pill bg-grn grn" style="font-size:11px;padding:1px 7px">New</span>'}</span><span class="s">${esc(r.did)}</span></span><span class="tr">${esc(r.mood)}${CHEV}</span></button>`}).join('')||'<div class="empty">None sent yet today</div>'}</div>`;
+  return _mdash().replace('<h3 class="sec">Waiting for you</h3>',add+'<h3 class="sec">Waiting for you</h3>')};
+VIEWS.ehome=function(){const m=meP(),done=S.refl.find(r=>r.who==m.id&&r.date==TODAY),mt=S.tasks.filter(t=>t.who==m.id&&t.status!='done').sort((a,b)=>a.due.localeCompare(b.due)).slice(0,3);
+  const card=`<button class="rcard" id="reflbtn">${done?`<span class="tile bg-grn"><svg viewBox="0 0 24 24" fill="var(--grn)"><path d="M7.5 12.5l3 3 6-6.5" stroke="var(--card)" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="9.5" fill="var(--grn)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><span><b>Reflection sent</b><small>${esc(m.mgr)} can see it. Tap to edit.</small></span>`:`<span class="tile bg-grn"><svg viewBox="0 0 24 24" fill="var(--grn)">${ICON.list}</svg></span><span><b>Today’s reflection</b><small>One minute to tell ${esc(m.mgr.split(' ')[0])} how today went</small></span>`}${CHEV}</button>`;
+  const tasks=mt.length?`<div class="sec-row"><h3 class="sec">My tasks</h3><button class="link" data-go="tasks">See all</button></div><div class="group">${mt.map(t=>taskRow(t)).join('')}</div>`:'';
+  return _ehome().replace('<div class="qa">',card+'<div class="qa">').replace(/(<h3 class="sec">Upcoming leave)/,tasks+'$1')};
+VIEWS.person=function(){let h=_person();const p=person(arg);if(!p||ptab!='details')return h;
+  const pr=p.prob&&p.prob.status!='confirmed'?`<div class="kv"><span>Probation</span><span class="${days(p.prob.end)<=30?'org':''}">Ends ${fmt(p.prob.end)}</span></div>`:`<div class="kv"><span>Probation</span><span class="grn">Confirmed</span></div>`;
+  const ec=`<h3 class="sec">Emergency contact</h3><div class="group">${[['Name',p.ec?.n],['Relationship',p.ec?.rel],['Phone',p.ec?.ph]].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}</div>`;
+  return h.replace(/(<div class="kv"><span>Nationality<\/span><span>[^<]*<\/span><\/div><\/div>)/,m=>m.replace('</div></div>','</div>'+pr+'</div>')+ec)};
+function drawPrev(){const el=$('#cprev');if(!el)return;const [tpl]=String(arg).split(':');el.innerHTML=letterHTML({tpl,who:$('#ce').value,date:$('#cd').value||TODAY,reason:$('#cr')?.value.trim()||''});const p=person($('#ce').value);const b=$('[data-send]');if(b&&p)b.textContent=`Send to ${p.mgr}`;}
+const _render=render;
+render=function(){_render();if(V=='compose')drawPrev()};
+document.addEventListener('click',e=>{
+  if(e.target.closest('.scrim'))return;let b;
+  if(b=e.target.closest('[data-go][data-arg]')){e.stopImmediatePropagation();go(b.dataset.go,b.dataset.arg);return}
+  if(b=e.target.closest('[data-tst]')){e.stopImmediatePropagation();statusSheet(b.dataset.tst);return}
+  if(e.target.closest('#addtask')){taskSheet();return}
+  if(e.target.closest('#reflbtn')){reflSheet();return}
+  if(b=e.target.closest('[data-refl]')){e.stopImmediatePropagation();reflView(b.dataset.refl);return}
+  if(e.target.closest('#editec')){ecSheet();return}
+  if(b=e.target.closest('[data-prob]')){probSheet(b.dataset.prob);return}
+  if(b=e.target.closest('[data-hdoc]')){e.stopImmediatePropagation();go('hrdoc',b.dataset.hdoc);return}
+  if(b=e.target.closest('[data-slip]')){const p=meP(),x=payslips(p)[+b.dataset.slip];sheet(`<h2>${x.m}</h2><p class="who">${esc(p.name)} · paid ${fmt(x.paid)} via WPS</p><div class="group">${[['Basic salary',aed(x.b)],['Housing allowance',aed(x.h)],['Transport allowance',aed(x.tr)]].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${v}</span></div>`).join('')}${x.un?`<div class="kv"><span>Unpaid leave (2 days)</span><span class="red">− ${aed(x.un)}</span></div>`:''}<div class="kv" style="font-weight:700"><span style="color:var(--ink)">Net pay</span><span>${aed(x.net)}</span></div></div><p class="note">Sample figures. In the real app, payslips come from your payroll provider.</p><button class="cta alt" data-x>Close</button>`,()=>{});return}
+  if(b=e.target.closest('[data-send]')){const pid=$('#ce').value,p=person(pid),r=$('#cr')?.value.trim()||'';if(b.dataset.send!='probconf'&&!r){$('#cr').focus();toast('Add the details first');return}const d={id:'h'+S.n++,on:TODAY,tpl:b.dataset.send,who:pid,date:$('#cd').value||TODAY,reason:r,status:'sent'};S.hrdocs.push(d);if(p.prob&&d.tpl=='probconf')p.prob.status='confirmed';if(p.prob&&d.tpl=='probext'){p.prob.end=d.date;p.prob.status='extended'}save();go('tpls');toast(`Sent to ${esc(p.mgr)}’s portal`);return}
+  if(b=e.target.closest('[data-deliv]')){const d=S.hrdocs.find(x=>x.id==b.dataset.deliv);if(d){d.status='delivered';save();go('mdash');toast('HR has been told it’s handed over',()=>{d.status='sent'})}return}
+  if(b=e.target.closest('[data-rev]')){const id=b.dataset.rev;reveal[id]=!reveal[id];if(reveal[id]){S.kycLog.push({by:meP().name,who:id,at:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})});save()}render();return}
+},true);
+document.addEventListener('input',e=>{if(['ce','cd','cr'].includes(e.target.id))drawPrev()});
+document.addEventListener('change',e=>{if(e.target.id=='ce')drawPrev()});
 
 render();
 }
