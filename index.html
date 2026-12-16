@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mandoob</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mandoob"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0E8F6B">
-<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker, viewable as HR, a line manager or an employee, plus HR policies with e-signatures, tasks, payslips, daily reflections, probation tracking, HR letter templates and a KYC record. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
+<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker, viewable as HR, a line manager or an employee, plus HR policies with e-signatures, tasks, payslips, daily reflections, probation tracking, a Bradford factor sickness score, HR letter templates and a KYC record. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#86868b,#98989d);--sep:light-dark(rgb(60 60 67/.14),rgb(84 84 88/.5));--blue:light-dark(#0E8F6B,#2FC08F);--red:light-dark(#ff3b30,#ff453a);--org:light-dark(#ff9500,#ff9f0a);--grn:light-dark(#12A57A,#34D399);--bar:light-dark(rgb(249 249 249/.78),rgb(22 22 23/.78));--sh:light-dark(0 1px 2px rgb(0 0 0/.04),0 0 0 transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -222,6 +222,9 @@ main.wrap{max-width:none;margin:0;padding:36px 48px 64px 280px}
 .dxs h4{font-size:12px;text-transform:uppercase;color:var(--mut);margin:20px 12px 6px;letter-spacing:.03em;font-weight:600}
 .dxs button{display:flex}.tabs button{white-space:nowrap;text-align:left}.tabs .bdg{display:inline-block;margin-left:auto;background:var(--red);color:#fff;font-size:12px;line-height:18px;min-width:20px;text-align:center;border-radius:99px;padding:0 6px;font-weight:600}
 .tabs .bdg.o{background:var(--org)}.d-hideback .view .back{display:none}}
+.bfhead{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:16px}
+.bfhead b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}.bfhead>div:first-child span{font-size:13px;color:var(--mut);font-weight:600}
+.bfeq{text-align:center}.bfeq span{display:block;font-weight:600}.bfeq small{font-size:12px;color:var(--mut)}
 .gate{text-align:center;display:grid;justify-items:center;padding:8px 0 4px}.gate .lede{max-width:420px}
 .signed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;margin-top:16px}.signed b{display:block}.signed small{color:var(--mut);font-size:14px}.signed svg{width:22px;height:22px}
 .chkrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;font-size:16px;position:relative;cursor:pointer}.chkrow input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
@@ -571,7 +574,7 @@ document.addEventListener('click',e=>{
   if(b=t.closest('[data-sample]')){runScan(+b.dataset.sample);return}
   if(t.closest('#addp')){addPersonSheet();return}
   if(t.id=='copy'){const txt=document.querySelector('.mail').innerText;navigator.clipboard?.writeText(txt).then(()=>toast('Email copied'),()=>toast('Copy isn’t allowed here'));return}
-  if(t.id=='reset'){S=upgrade4(upgrade(seed()));save();filter='act';go('dash');toast('Demo data reset');return}
+  if(t.id=='reset'){S=upgrade5(upgrade4(upgrade(seed())));save();filter='act';go('dash');toast('Demo data reset');return}
 });
 document.addEventListener('input',e=>{if(e.target.id=='q')drawPeople(e.target.value);if(['gs','gl','gb','gu'].includes(e.target.id))calcG()});
 document.addEventListener('change',e=>{if(e.target.id=='ge'){const q=person(e.target.value);if(q){$('#gs').value=q.joined;$('#gb').value=basicOf(q);calcG()}}});
@@ -964,6 +967,45 @@ function deskNav(){const w=$('#nav .wrap');if(!w)return;const d=DESK[R],b=badges
 }
 const _r4=render;render=function(){_r4();deskNav()};
 let wasDesk=isDesk();addEventListener('resize',()=>{if(isDesk()!==wasDesk){wasDesk=isDesk();render()}});
+
+/* v5 Bradford factor */
+function upgrade5(X){
+  if(X.v>=5)return X;
+  const L=(who,a,b)=>({id:'l'+X.n++,who,type:'Sick',from:ds(a),to:ds(b),status:'approved'});
+  X.leave.push(...[-330,-260,-190,-120,-60,-9].map(o=>L('s6',o,o)),L('s2',-200,-197),L('s2',-40,-39),L('s4',-150,-141),L('s9',-280,-279),L('s9',-170,-169),L('s9',-95,-94),L('s9',-20,-21+1),L('s5',-30,-30));
+  X.bfT=[51,201,401];X.v=5;return X;
+}
+S=upgrade5(S);save();
+const YEARAGO=ds(-364);
+function spells(id){return S.leave.filter(l=>l.who==id&&l.type=='Sick'&&l.status=='approved'&&l.to>=YEARAGO&&l.from<=TODAY).sort((a,b)=>a.from.localeCompare(b.from))}
+function bf(id){const sp=spells(id).filter(l=>!l.excl),s=sp.length,d=sp.reduce((a,l)=>a+span(l.from>YEARAGO?l.from:YEARAGO,l.to>TODAY?TODAY:l.to),0);return {s,d,score:s*s*d}}
+const BANDS=()=>[['Low','grn',0],['Monitor','org',S.bfT[0]],['Concern','red',S.bfT[1]],['High','red',S.bfT[2]]];
+const band=sc=>{const b=BANDS();let r=b[0];b.forEach(x=>{if(sc>=x[2])r=x});return r};
+const bfPill=sc=>{const [l,c]=band(sc);return `<span class="pill bg-${c} ${c}">${sc} · ${l}</span>`};
+function bfCard(p,hr){const {s,d,score}=bf(p.id),[l,c]=band(score),sp=spells(p.id).reverse();
+  return `<h3 class="sec">Sickness · Bradford factor</h3><div class="group"><div class="bfhead"><div><b class="${c}">${score}</b><span>${l}</span></div><div class="bfeq"><span>${s}</span><small>spells</small></div><div class="bfeq"><span>${s}² × ${d}</span><small>spells² × days</small></div><div class="bfeq"><span>${d}</span><small>days</small></div></div>
+  ${sp.map(x=>`<div class="kv"><span>${fmtS(x.from)}${x.from!=x.to?' – '+fmtS(x.to):''} · ${span(x.from,x.to)} day${span(x.from,x.to)>1?'s':''}</span><span>${hr?`<button class="link" data-excl="${x.id}">${x.excl?'Excluded · include':'Exclude'}</button>`:(x.excl?'Excluded':'')}</span></div>`).join('')||'<div class="empty">No sick leave in the last 12 months</div>'}</div>
+  <p class="note">Last 12 months. A starting point for a conversation, not an automatic penalty.${hr?' Exclude absences such as hospital stays, pregnancy or disability-related illness.':''}</p>`}
+Object.assign(VIEWS,{
+brad(){
+  const ids=R=='mgr'?teamIds():S.staff.filter(p=>p.status!='left').map(p=>p.id);
+  const rows=ids.map(i=>({p:person(i),...bf(i)})).sort((a,b)=>b.score-a.score);
+  const T_=S.bfT;
+  return `${BACK('more','More')}<h1 class="lt">Bradford factor</h1><p class="lede">Frequent short absences score higher than one long illness.</p>
+  <div class="hero" style="grid-template-columns:1fr;text-align:left;justify-items:stretch;padding:20px"><div><b style="font-size:22px;letter-spacing:-.02em">B = S² × D</b><p style="margin:6px 0 0;color:var(--mut);font-size:15px">S is the number of separate sick-leave spells and D the total days, over the last 12 months. Six one-day absences score 216; one six-day absence scores 6.</p></div></div>
+  <h3 class="sec">Everyone, highest first</h3><div class="group">${rows.map(r=>`<button class="item" data-person="${r.p.id}" data-ptab="leave">${av(r.p)}<span><span class="t">${esc(r.p.name)}</span><span class="s">${r.s} spell${r.s==1?'':'s'} · ${r.d} day${r.d==1?'':'s'}</span></span><span class="tr">${bfPill(r.score)}${CHEV}</span></button>`).join('')}</div>
+  ${R=='hr'?`<h3 class="sec">Trigger points</h3><div class="group">${[['Monitor from',0],['Concern from',1],['High from',2]].map(([l,i])=>`<div class="field"><label for="bt${i}">${l}</label><input id="bt${i}" type="number" min="1" value="${T_[i]}" data-bt="${i}"></div>`).join('')}</div><p class="note">Common UK-style triggers. Set your own in your absence policy, and apply them consistently.</p>`:''}`;
+}
+});
+const _person3=VIEWS.person,_mdash3=VIEWS.mdash,_more3=VIEWS.more;
+VIEWS.person=function(){const h=_person3(),p=person(arg);if(!p||ptab!='leave'||R=='emp')return h;return h.replace('<h3 class="sec">History</h3>',bfCard(p,R=='hr')+'<h3 class="sec">History</h3>')};
+VIEWS.mdash=function(){const l=teamIds().map(i=>({p:person(i),...bf(i)})).filter(x=>x.score>=S.bfT[0]).sort((a,b)=>b.score-a.score);
+  return _mdash3().replace('<h3 class="sec">Off today</h3>',(l.length?`<h3 class="sec">Sickness to watch</h3><div class="group">${l.map(r=>`<button class="item" data-person="${r.p.id}" data-ptab="leave">${av(r.p)}<span><span class="t">${esc(r.p.name)}</span><span class="s">${r.s} spells · ${r.d} days in 12 months</span></span><span class="tr">${bfPill(r.score)}${CHEV}</span></button>`).join('')}</div>`:'')+'<h3 class="sec">Off today</h3>')};
+VIEWS.more=function(){const n=S.staff.filter(p=>p.status!='left'&&bf(p.id).score>=S.bfT[0]).length;return _more3().replace('<h3 class="sec">People tools</h3><div class="group">','<h3 class="sec">People tools</h3><div class="group">'+rowP('brad','cal','Bradford factor',`${n} ${n==1?'person':'people'} above the first trigger`))};
+DESK.hr.secs[0][1].splice(2,0,['brad','Bradford factor','list']);
+const _badges=badges;badges=function(){const b=_badges();if(R=='hr')b.brad=[S.staff.filter(p=>p.status!='left'&&bf(p.id).score>=S.bfT[1]).length,'o'];return b};
+document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-excl]')){const l=S.leave.find(x=>x.id==b.dataset.excl);if(l){l.excl=!l.excl;save();render();toast(l.excl?'Excluded from the score':'Included in the score')}}},true);
+document.addEventListener('change',e=>{const i=e.target.dataset?.bt;if(i===undefined)return;const v=Math.max(1,+e.target.value||1);S.bfT[+i]=v;S.bfT.sort((a,b)=>a-b);save();render();toast('Trigger points saved')});
 
 render();
 }
