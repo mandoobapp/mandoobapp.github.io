@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mandoob</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mandoob"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0E8F6B">
-<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker, viewable as HR, a line manager or an employee, plus tasks, payslips, daily reflections, probation tracking, HR letter templates and a KYC record. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
+<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker, viewable as HR, a line manager or an employee, plus HR policies with e-signatures, tasks, payslips, daily reflections, probation tracking, HR letter templates and a KYC record. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#86868b,#98989d);--sep:light-dark(rgb(60 60 67/.14),rgb(84 84 88/.5));--blue:light-dark(#0E8F6B,#2FC08F);--red:light-dark(#ff3b30,#ff453a);--org:light-dark(#ff9500,#ff9f0a);--grn:light-dark(#12A57A,#34D399);--bar:light-dark(rgb(249 249 249/.78),rgb(22 22 23/.78));--sh:light-dark(0 1px 2px rgb(0 0 0/.04),0 0 0 transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -195,6 +195,12 @@ main{padding:28px 0 calc(120px + env(safe-area-inset-bottom))}
 .note{font-size:13px;color:var(--mut);margin:8px 16px 0}
 .field textarea{border:0;background:transparent;width:100%;font:inherit;resize:none}
 
+.gate{text-align:center;display:grid;justify-items:center;padding:8px 0 4px}.gate .lede{max-width:420px}
+.signed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;margin-top:16px}.signed b{display:block}.signed small{color:var(--mut);font-size:14px}.signed svg{width:22px;height:22px}
+.chkrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;font-size:16px;position:relative;cursor:pointer}.chkrow input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+.chkrow+.field::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid var(--sep)}
+.cta:disabled{opacity:.4}.rcard.warn{margin:0 0 10px}
+body.gated #nav{opacity:.45}
 .paper{background:#fff;color:#1d1d1f;border-radius:14px;padding:22px 20px;font-size:15px;line-height:1.55;box-shadow:0 1px 3px rgb(0 0 0/.08)}
 .paper p{margin:0 0 12px}.paper .lh{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e5e5ea;padding-bottom:12px;margin-bottom:14px}.paper .lh svg{width:36px;height:36px}.paper .lh small{display:block;color:#86868b;font-size:12px}
 .paper .dt{color:#86868b;font-size:13px}.paper .sub2{font-weight:700;font-size:17px}.paper .sm{font-size:12px;color:#86868b;margin:16px 0 0}
@@ -538,7 +544,7 @@ document.addEventListener('click',e=>{
   if(b=t.closest('[data-sample]')){runScan(+b.dataset.sample);return}
   if(t.closest('#addp')){addPersonSheet();return}
   if(t.id=='copy'){const txt=document.querySelector('.mail').innerText;navigator.clipboard?.writeText(txt).then(()=>toast('Email copied'),()=>toast('Copy isn’t allowed here'));return}
-  if(t.id=='reset'){S=upgrade(seed());save();filter='act';go('dash');toast('Demo data reset');return}
+  if(t.id=='reset'){S=upgrade4(upgrade(seed()));save();filter='act';go('dash');toast('Demo data reset');return}
 });
 document.addEventListener('input',e=>{if(e.target.id=='q')drawPeople(e.target.value);if(['gs','gl','gb','gu'].includes(e.target.id))calcG()});
 document.addEventListener('change',e=>{if(e.target.id=='ge'){const q=person(e.target.value);if(q){$('#gs').value=q.joined;$('#gb').value=basicOf(q);calcG()}}});
@@ -789,6 +795,116 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('input',e=>{if(['ce','cd','cr'].includes(e.target.id))drawPrev()});
 document.addEventListener('change',e=>{if(e.target.id=='ce')drawPrev()});
+
+/* v4 policies */
+const POLSEED=[
+ ['handbook','Employee handbook','General',1,-200,true,['This handbook explains how we work at Al Noor Trading: working hours, attendance, pay dates, benefits and who to speak to when you need help.','Normal working hours are 8 hours a day, 5 days a week, with reduced hours during Ramadan in line with UAE law. Your manager will confirm your shift pattern.','Salaries are paid by the 28th of each month through the Wage Protection System. Speak to HR straight away if a payment is late or incorrect.','Please keep your personal details, emergency contact and documents up to date in Mandoob.']],
+ ['conduct','Code of conduct','Conduct',2,-3,true,['We expect everyone to act honestly, treat colleagues and customers with respect, and follow UAE law and company policy at all times.','Version 2 adds clearer rules on gifts from suppliers: you may not accept gifts worth more than AED 200 without written approval from your manager.','Conflicts of interest, such as a family member working for a supplier, must be declared to HR.','Breaches of this code may lead to disciplinary action, up to and including termination.']],
+ ['hs','Health and safety','Safety',1,-90,true,['Your safety comes first. Report any accident, near miss or unsafe condition to your manager on the same day.','Protective equipment provided for your role must be worn at all times in the warehouse and on deliveries.','Do not operate forklifts or other machinery unless you are trained and authorised.','In an emergency, follow the evacuation route to the assembly point and wait for the roll call.']],
+ ['data','Data protection and IT use','IT',1,-30,true,['Company and customer data must only be used for work. Never share passwords or send company files to personal accounts.','Personal data about colleagues and customers is protected under UAE data protection law. Access it only when your job needs it.','Report a lost phone or laptop, or a suspicious email, to IT immediately.']],
+ ['harass','Anti-harassment','Conduct',1,-200,true,['Harassment, bullying and discrimination of any kind are not tolerated at Al Noor Trading.','If you experience or witness this behaviour, report it to your manager or HR. Reports are handled confidentially and without retaliation.']],
+ ['leavep','Leave policy','Time off',1,-120,false,['Full-time employees receive 30 calendar days of annual leave a year after completing one year of service, and 2 days a month before that.','Request leave in Mandoob at least two weeks in advance. Sick leave needs a medical certificate from the first day.']],
+ ['exp','Expenses policy','Finance',1,-60,false,['Submit expense claims with original receipts within 30 days. Claims over AED 500 need your manager’s approval before you spend.']]
+];
+function upgrade4(X){
+  if(X.v>=4)return X;
+  X.policies=POLSEED.map(([id,t,cat,ver,up,man,body])=>({id,t,cat,ver,updated:ds(up),due:ds(up+14),man,body}));
+  X.acks=[];
+  const miss={s5:['conduct','data'],s7:['hs'],s12:['handbook','conduct','hs','data','harass']};
+  const old={s2:['conduct'],s6:['conduct'],s9:['conduct']};
+  X.staff.forEach((p,i)=>X.policies.forEach(pol=>{
+    if((miss[p.id]||[]).includes(pol.id))return;
+    if(!pol.man&&i%3)return;
+    const v=(old[p.id]||[]).includes(pol.id)?pol.ver-1:pol.ver;if(v<1)return;
+    const at=v==pol.ver?ds(Math.min(-1,days(pol.updated)+1+(i%5))):ds(-150);
+    X.acks.push({pid:pol.id,who:p.id,ver:v,at:at+' 09:'+String(10+i*3).slice(-2),sig:p.name});
+  }));
+  X.v=4;return X;
+}
+S=upgrade4(S);save();
+const pol=id=>S.policies.find(x=>x.id==id);
+const signed=(pid,who)=>{const p=pol(pid);return !!p&&S.acks.some(a=>a.pid==pid&&a.who==who&&a.ver==p.ver)};
+const ackOf=(pid,who)=>{const p=pol(pid);return S.acks.filter(a=>a.pid==pid&&a.who==who&&a.ver==p.ver).pop()};
+const todoP=who=>S.policies.filter(p=>p.man&&!signed(p.id,who));
+const polStats=p=>{const n=S.staff.filter(x=>x.status!='left').length,s=S.staff.filter(x=>x.status!='left'&&signed(p.id,x.id)).length;return {n,s}};
+const nowStamp=()=>{const d=new Date();return `${TODAY} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const fmtAt=a=>`${fmt(a.slice(0,10))}, ${a.slice(11)}`;
+function polRow(p,who){const sg=who&&signed(p.id,who),od=p.man&&!sg&&p.due<TODAY;
+  return `<button class="item" data-pol="${p.id}">${tile('doc',who?(sg?'grn':p.man?(od?'red':'org'):'acc'):'acc')}<span><span class="t">${esc(p.t)}</span><span class="s">${esc(p.cat)} · v${p.ver}${who?(sg?` · signed ${fmtS(ackOf(p.id,who).at.slice(0,10))}`:p.man?` · sign by ${fmtS(p.due)}`:''):` · updated ${fmtS(p.updated)}`}</span></span><span class="tr">${who&&!sg&&p.man?`<span class="pill bg-${od?'red':'org'} ${od?'red':'org'}">${od?'Overdue':'Sign'}</span>`:''}${CHEV}</span></button>`}
+let polRead=false;
+Object.assign(VIEWS,{
+pgate(){
+  const l=todoP(meP().id);
+  return `<div class="gate"><span class="tile bg-org" style="width:56px;height:56px;border-radius:16px"><svg viewBox="0 0 24 24" fill="var(--org)" style="width:28px;height:28px">${ICON.doc}</svg></span><h1 class="lt" style="margin-top:14px">Action needed</h1><p class="lede">Please read and sign ${l.length==1?'this policy':`these ${l.length} policies`} before you continue. It only takes a few minutes.</p></div>
+  <div class="group">${l.map(p=>polRow(p,meP().id)).join('')}</div><p class="note">Your signature confirms you’ve read and understood each policy. HR keeps a record with the date and version.</p>`;
+},
+mypol(){
+  const me=meP().id,td=todoP(me),sg=S.policies.filter(p=>signed(p.id,me)),other=S.policies.filter(p=>!p.man&&!signed(p.id,me));
+  return `${BACK(R=='mgr'?'ehome':'emore',R=='mgr'?'Me':'More')}<h1 class="lt">Policies</h1><p class="lede">Company rules and how we work</p>
+  ${td.length?`<h3 class="sec">To sign</h3><div class="group">${td.map(p=>polRow(p,me)).join('')}</div>`:''}
+  <h3 class="sec">Signed</h3><div class="group">${sg.map(p=>polRow(p,me)).join('')||'<div class="empty">Nothing signed yet</div>'}</div>
+  ${other.length?`<h3 class="sec">For reference</h3><div class="group">${other.map(p=>polRow(p,me)).join('')}</div>`:''}`;
+},
+policy(){
+  const p=pol(arg);if(!p)return VIEWS.mypol();const me=meP(),sg=signed(p.id,me.id),a=ackOf(p.id,me.id),gated=R=='emp'&&todoP(me.id).length&&!sg;
+  return `${gated?BACK('pgate','Back'):(R=='hr'?BACK('hpolicy','Policy').replace('data-go="hpolicy"',`data-go="hpolicy" data-arg="${p.id}"`):BACK('mypol','Policies'))}<p class="greet">${esc(p.cat)} · version ${p.ver} · updated ${fmt(p.updated)}</p><h1 class="lt" style="font-size:30px">${esc(p.t)}</h1>
+  <div class="paper" style="margin-top:14px">${p.body.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="sm">Sample policy text for the demo. Have HR and a lawyer approve real policies.</p></div><div id="polend"></div>
+  ${sg?`<div class="signed"><span class="tile bg-grn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="var(--grn)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><span><b>Signed by ${esc(a.sig)}</b><small>${fmtAt(a.at)} · version ${a.ver}</small></span></div>`:
+  p.man&&R!='hr'?`<h3 class="sec">Sign to confirm</h3><div class="group"><label class="chkrow"><input type="checkbox" id="pagree"><span>I have read and understood the ${esc(p.t.toLowerCase())}, and I agree to follow it.</span></label><div class="field"><label for="psig">Full name</label><input id="psig" placeholder="${esc(me.name)}" autocomplete="name"></div></div><p class="note" id="perr">${polRead?'':'Scroll to the end of the policy to sign.'}</p><button class="cta" data-sign="${p.id}" disabled>Sign policy</button>`:
+  p.man?'':`<p class="note">This policy is for reference. No signature needed.</p>`}`;
+},
+hpol(){
+  return `<div class="hdr"><div>${BACK('more','More')}<h1 class="lt">Policies</h1><p class="lede">${S.policies.filter(p=>p.man).length} need a signature from everyone</p></div><button class="plus" id="addpol" aria-label="Add policy" style="margin-top:46px">${PLUS}</button></div>
+  <div class="group">${S.policies.map(p=>{const {n,s}=polStats(p);return `<button class="item" data-hpol="${p.id}">${tile('doc',p.man?(s==n?'grn':'org'):'acc')}<span><span class="t">${esc(p.t)}</span><span class="s">${p.man?`${s} of ${n} signed`:'For reference'} · v${p.ver}</span>${p.man?`<span class="bar"><i style="width:${Math.round(s/n*100)}%"></i></span>`:''}</span><span class="tr">${p.man?`${Math.round(s/n*100)}%`:''}${CHEV}</span></button>`}).join('')}</div>`;
+},
+hpolicy(){
+  const p=pol(arg);if(!p)return VIEWS.hpol();const act=S.staff.filter(x=>x.status!='left'),yes=act.filter(x=>signed(p.id,x.id)),no=act.filter(x=>!signed(p.id,x.id));
+  return `${BACK('hpol','Policies')}<h1 class="lt" style="font-size:30px">${esc(p.t)}</h1><p class="lede">${esc(p.cat)} · version ${p.ver} · updated ${fmt(p.updated)}${p.man?` · sign by ${fmt(p.due)}`:''}</p>
+  ${p.man?`<div class="tiles"><div class="tile2"><span>Signed</span><b class="grn">${yes.length}</b><span>of ${act.length} people</span></div><div class="tile2"><span>Outstanding</span><b class="${no.length?'org':''}">${no.length}</b><span>${p.due<TODAY&&no.length?'overdue':'to sign'}</span></div></div>
+  ${no.length?`<div class="sec-row"><h3 class="sec">Not signed yet</h3><button class="link" data-remind="${p.id}">Send reminder</button></div><div class="group">${no.map(x=>{const old=S.acks.filter(a=>a.pid==p.id&&a.who==x.id).pop();return `<button class="item" data-person="${x.id}">${av(x)}<span><span class="t">${esc(x.name)}</span><span class="s">${old?`Signed v${old.ver} only`:'Never signed'}</span></span><span class="tr">${CHEV}</span></button>`}).join('')}</div>`:''}
+  <h3 class="sec">Signed</h3><div class="group">${yes.map(x=>{const a=ackOf(p.id,x.id);return `<div class="item">${av(x)}<span><span class="t">${esc(x.name)}</span><span class="s">${fmtAt(a.at)}</span></span><span class="tr grn">✓</span></div>`}).join('')||'<div class="empty">No signatures yet</div>'}</div>`:''}
+  <button class="cta alt" data-go="policy" data-arg="${p.id}">Read policy</button>${p.man?`<button class="cta alt" data-newver="${p.id}">Publish a new version</button><p class="note">A new version asks everyone to read and sign again.</p>`:''}`;
+}
+});
+const _r2=render;
+render=function(){
+  if(R=='emp'&&todoP(meP().id).length&&!['pgate','policy'].includes(V)){V='pgate';arg=null}
+  if(V!='policy')polRead=false;
+  _r2();
+  document.body.classList.toggle('gated',V=='pgate'||(V=='policy'&&R=='emp'&&todoP(meP().id).length>0));
+  const end=$('#polend');if(end&&$('[data-sign]')){const ob=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){polRead=true;const n=$('#perr');if(n&&n.textContent.startsWith('Scroll'))n.textContent='';chkSign();ob.disconnect()}});ob.observe(end)}
+};
+function chkSign(){const b=$('[data-sign]');if(!b)return;b.disabled=!(polRead&&$('#pagree')?.checked&&$('#psig')?.value.trim().length>2)}
+const norm=x=>x.toLowerCase().replace(/\s+/g,' ').trim();
+const _more2=VIEWS.more,_emore=VIEWS.emore,_ehome2=VIEWS.ehome,_mdash2=VIEWS.mdash,_person2=VIEWS.person;
+const rowP=(go,ic,t,s)=>`<button class="item" data-go="${go}">${tile(ic,'acc')}<span><span class="t">${t}</span><span class="s">${s}</span></span><span class="tr">${CHEV}</span></button>`;
+VIEWS.more=function(){const out=S.staff.filter(x=>x.status!='left'&&todoP(x.id).length).length;return _more2().replace('<h3 class="sec">People tools</h3><div class="group">','<h3 class="sec">People tools</h3><div class="group">'+rowP('hpol','doc','Policies',`${out} ${out==1?'person has':'people have'} policies to sign`))};
+VIEWS.emore=function(){const n=todoP(meP().id).length;return _emore().replace('<h3 class="sec">My stuff</h3><div class="group">','<h3 class="sec">My stuff</h3><div class="group">'+rowP('mypol','doc','Policies',n?`${n} to sign`:'All signed'))};
+VIEWS.ehome=function(){const n=todoP(meP().id).length;const ban=n?`<button class="rcard warn" data-go="mypol"><span class="tile bg-org"><svg viewBox="0 0 24 24" fill="var(--org)">${ICON.doc}</svg></span><span><b>${n} polic${n==1?'y':'ies'} to sign</b><small>Read and sign to stay up to date</small></span>${CHEV}</button>`:'';return _ehome2().replace('<div class="tiles">',ban+'<div class="tiles">')};
+VIEWS.mdash=function(){const ids=teamIds(),l=ids.map(i=>({p:person(i),n:todoP(i).length})).filter(x=>x.n);return _mdash2().replace('<h3 class="sec">Waiting for you</h3>',(l.length?`<h3 class="sec">Policies not signed</h3><div class="group">${l.map(({p,n})=>`<button class="item" data-person="${p.id}">${av(p)}<span><span class="t">${esc(p.name)}</span><span class="s">${n} polic${n==1?'y':'ies'} outstanding</span></span><span class="tr">${CHEV}</span></button>`).join('')}</div>`:'')+'<h3 class="sec">Waiting for you</h3>')};
+VIEWS.person=function(){const h=_person2(),p=person(arg);if(!p||ptab!='details')return h;const man=S.policies.filter(x=>x.man),s=man.filter(x=>signed(x.id,p.id)).length,td=todoP(p.id);
+  return h.replace('<h3 class="sec">Emergency contact</h3>',`<h3 class="sec">Policies</h3><div class="group"><div class="kv"><span>Signed</span><span class="${s==man.length?'grn':'org'}">${s} of ${man.length}</span></div>${td.map(x=>`<div class="kv"><span>Outstanding</span><span>${esc(x.t)}</span></div>`).join('')}</div><h3 class="sec">Emergency contact</h3>`)};
+function addPolSheet(){
+  sheet(`<h2>Add a policy</h2><p class="who">Publish it to everyone in Mandoob.</p><div class="group"><div class="field"><label for="nt">Title</label><input id="nt" placeholder="e.g. Remote work policy"></div><div class="field"><label for="nc">Category</label><select id="nc">${['General','Conduct','Safety','IT','Time off','Finance'].map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><label for="nm">Signature</label><select id="nm"><option value="1">Everyone must sign</option><option value="0">For reference only</option></select></div><div class="field"><label for="nd">Sign within</label><select id="nd"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select></div><div class="field"><label for="nf">PDF</label><input id="nf" type="file" accept="application/pdf" style="font-size:14px"></div><div class="field" style="grid-template-columns:1fr;align-items:start"><label for="nb">Summary or full text</label><textarea id="nb" rows="4" placeholder="What employees need to know"></textarea></div></div><p class="note" id="ne2" style="color:var(--red)"></p><button class="cta" data-ok>Publish</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{
+    if(!e.target.closest('[data-ok]'))return;const t=m.querySelector('#nt').value.trim(),b=m.querySelector('#nb').value.trim();if(!t||!b){m.querySelector('#ne2').textContent='Add a title and the policy text.';return}
+    const p={id:'p'+S.n++,t,cat:m.querySelector('#nc').value,ver:1,updated:TODAY,due:ds(+m.querySelector('#nd').value),man:m.querySelector('#nm').value=='1',body:b.split(/\n+/)};S.policies.unshift(p);save();close();go('hpolicy',p.id);toast(p.man?'Published · everyone has been asked to sign':'Published');
+  },'#nt');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.scrim'))return;let b;
+  if(b=e.target.closest('[data-pol]')){e.stopImmediatePropagation();go('policy',b.dataset.pol);return}
+  if(b=e.target.closest('[data-hpol]')){e.stopImmediatePropagation();go('hpolicy',b.dataset.hpol);return}
+  if(e.target.closest('#addpol')){e.stopImmediatePropagation();addPolSheet();return}
+  if(b=e.target.closest('[data-remind]')){const n=S.staff.filter(x=>x.status!='left'&&!signed(b.dataset.remind,x.id)).length;toast(`Reminder sent to ${n} ${n==1?'person':'people'}`);return}
+  if(b=e.target.closest('[data-newver]')){const p=pol(b.dataset.newver);const old={ver:p.ver,updated:p.updated,due:p.due};p.ver++;p.updated=TODAY;p.due=ds(14);save();render();toast(`Version ${p.ver} published · everyone must sign again`,()=>Object.assign(p,old));return}
+  if(b=e.target.closest('[data-sign]')){const p=pol(b.dataset.sign),me=meP(),sig=$('#psig').value.trim();
+    if(norm(sig)!=norm(me.name)){$('#perr').textContent=`Type your full name exactly as HR has it: ${me.name}`;$('#perr').style.color='var(--red)';return}
+    S.acks.push({pid:p.id,who:me.id,ver:p.ver,at:nowStamp(),sig});save();const left=todoP(me.id).length;
+    if(R=='emp'&&left)go('pgate');else if(R=='emp')go('ehome');else go('mypol');toast(left?`Signed · ${left} more to go`:'All policies signed. Thank you');return}
+},true);
+document.addEventListener('input',e=>{if(['psig'].includes(e.target.id)){const n=$('#perr');if(n&&n.style.color)n.textContent='',n.style.color='';chkSign()}});
+document.addEventListener('change',e=>{if(e.target.id=='pagree')chkSign()});
+document.getElementById('nav').addEventListener('click',e=>{if(document.body.classList.contains('gated')&&e.target.closest('button')){toast('Sign the outstanding policies first')}},true);
 
 render();
 }
