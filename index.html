@@ -218,6 +218,10 @@ const ONB=[['Offer letter signed','HR'],['Entry permit applied','PRO'],['Medical
 const OFF=[['Resignation or termination letter on file','HR'],['Last working day and notice agreed','HR'],['Handover plan completed','Manager'],['Company assets returned','Manager'],['End-of-service settlement calculated','Finance'],['Labour contract cancelled','PRO'],['Residence visa cancelled','PRO'],['Health insurance cancelled','HR'],['Final pay processed','Finance'],['Exit interview','HR']];
 const LTYPES=['Annual','Sick','Unpaid','Compassionate','Parental'];
 const ALLOW=30;
+const BASIC={s0:9000,s1:8000,s2:6000,s3:5000,s4:6500,s5:6000,s6:3000,s7:3000,s8:15000,s9:3500,s10:7000,s11:25000,s12:6000};
+const basicOf=p=>p.basic??BASIC[p.id]??5000;
+let gj='main';
+const aed=n=>'AED '+Math.round(n).toLocaleString('en-US');
 
 function seed(){
   let n=0;const staff=SEED.map((p,i)=>({id:'s'+i,name:p[0],role:p[1],dept:p[2],nat:p[3],joined:ds(p[4]),mgr:p[5],contract:'Unlimited',status:i==12?'onboarding':i==9?'leaving':'active'}));
@@ -310,7 +314,7 @@ person(){
   let body='';
   if(ptab=='details')body=`<div class="group" style="margin-top:12px">${[['Role',p.role],['Team',p.dept],['Line manager',p.mgr],['Start date',fmt(p.joined)],['Time at company',p.joined>TODAY?'Starts in '+days(p.joined)+' days':tenure(p.joined)],['Contract',p.contract],['Nationality',p.nat]].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}</div>
     ${chk.length?`<h3 class="sec">Checklists</h3><div class="group">${chk.map(listItem).join('')}</div>`:''}
-    ${p.status=='active'?`<button class="cta alt" data-offb="${p.id}" style="color:var(--red)">Start offboarding</button>`:''}`;
+    <button class="cta alt" data-grat="${p.id}">Calculate end-of-service</button>${p.status=='active'?`<button class="cta alt" data-offb="${p.id}" style="color:var(--red)">Start offboarding</button>`:''}`;
   if(ptab=='docs')body=`<h3 class="sec">${bad?`${bad} need${bad>1?'':'s'} attention`:'All documents valid'}</h3><div class="group">${docs.map(d=>docItem(d,false)).join('')||'<div class="empty">No documents yet</div>'}</div>`;
   if(ptab=='leave')body=`<div class="tiles"><div class="tile2"><span>Annual leave left</span><b>${Math.max(0,ALLOW-used)}</b><span>of ${ALLOW} days this year</span></div><div class="tile2"><span>Taken this year</span><b>${used}</b><span>annual days</span></div></div>
     <h3 class="sec">History</h3><div class="group">${lv.map(l=>leaveRow(l,true)).join('')||'<div class="empty">No leave yet</div>'}</div><button class="cta" data-newl="${p.id}">Request leave</button>`;
@@ -342,12 +346,25 @@ list(){
   return `${BACK('lists','Checklists')}<div style="display:flex;gap:16px;align-items:center">${av(p,56)}<div><h1 class="lt" style="margin:0;font-size:28px">${esc(p.name)}</h1><p class="lede" style="margin:2px 0 0">${c.kind=='on'?'Onboarding':'Offboarding'} · ${esc(p.role)}</p></div></div>
   <div class="hero" style="grid-template-columns:1fr;padding:18px;margin-top:16px;text-align:left;justify-items:stretch"><div style="width:100%"><div style="display:flex;justify-content:space-between;font-weight:600"><span>${c.items.filter(i=>i.done).length} of ${c.items.length} steps done</span><span>${k}%</span></div><div class="bar" style="height:8px"><i style="width:${k}%"></i></div></div></div>
   <h3 class="sec">Steps</h3><div class="group">${c.items.map((it,i)=>`<button class="chk${it.done?' done':''}" data-step="${c.id}:${i}" aria-pressed="${it.done}"><span class="box">${it.done?'<svg width="13" height="13" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg>':''}</span><span class="t">${esc(it.t)}</span><span class="own">${esc(it.own)}</span></button>`).join('')}</div>
-  <button class="cta alt" data-person="${p.id}">Open ${esc(p.name.split(' ')[0])}’s profile</button>`;
+  ${c.kind=='off'?`<button class="cta" data-grat="${p.id}">Calculate end-of-service</button>`:''}<button class="cta alt" data-person="${p.id}">Open ${esc(p.name.split(' ')[0])}’s profile</button>`;
+},
+gratuity(){
+  const p=person(arg)||S.staff.find(x=>x.status=='leaving')||S.staff[0];
+  return `${BACK('more','More')}<h1 class="lt">End-of-service</h1><p class="lede">Estimate the gratuity owed when someone leaves.</p>
+  <div class="seg" role="group" aria-label="Rules">${[['main','UAE Labour Law'],['difc','DIFC']].map(([k,l])=>`<button data-gj="${k}" aria-pressed="${gj==k}">${l}</button>`).join('')}</div>
+  <div class="group" style="margin-top:12px"><div class="field"><label for="ge">Employee</label><select id="ge">${S.staff.map(x=>`<option value="${x.id}"${x.id==p.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+  <div class="field"><label for="gs">Start date</label><input id="gs" type="date" value="${p.joined}"></div>
+  <div class="field"><label for="gl">${gj=='main'?'Last day':'As of'}</label><input id="gl" type="date" value="${ds(30)}"></div>
+  <div class="field"><label for="gb">Basic salary</label><input id="gb" type="number" inputmode="decimal" min="0" step="100" value="${basicOf(p)}" aria-label="Basic monthly salary in AED"></div>
+  ${gj=='main'?'<div class="field"><label for="gu">Unpaid leave</label><input id="gu" type="number" inputmode="numeric" min="0" value="0" aria-label="Unpaid leave days not counted as service"></div>':''}</div>
+  <p class="note">Basic monthly salary in AED, excluding allowances.${gj=='main'?' Unpaid leave days are not counted as service.':''}</p>
+  <div id="gres"></div>
+  <p class="note">${gj=='main'?'Based on Article 51 of Federal Decree-Law No. 33 of 2021: 21 days’ basic pay a year for the first five years, 30 days a year after that, pro rata for part years, capped at two years’ basic pay. Nothing is due under one year of service.':'DIFC replaced gratuity with monthly DEWS contributions from 1 February 2020: at least 5.83% of basic salary under five years’ service and 8.33% from five years. Gratuity built up before February 2020 is still paid by the employer when the person leaves.'} An estimate only: check deductions, contract terms and final figures before paying.</p>`;
 },
 more(){
   const row=(go,ic,t,s)=>`<button class="item" data-go="${go}">${tile(ic,'acc')}<span><span class="t">${t}</span><span class="s">${s}</span></span><span class="tr">${CHEV}</span></button>`;
   return `<h1 class="lt">More</h1><p class="lede">Company, tools and settings</p>
-  <div class="group">${row('company','bld','Company documents','Licences, registrations, policies')}${row('scan','scan','Scan a document','AI reads names and expiry dates')}${row('email','mail','Reminder emails','Weekly digest and alerts')}</div>
+  <div class="group">${row('company','bld','Company documents','Licences, registrations, policies')}${row('scan','scan','Scan a document','AI reads names and expiry dates')}${row('email','mail','Reminder emails','Weekly digest and alerts')}${row('gratuity','list','End-of-service calculator','Gratuity and DIFC DEWS')}</div>
   <h3 class="sec">Company</h3><div class="group">${[['Name','Al Noor Trading LLC'],['Jurisdiction','Dubai mainland'],['Employees',S.staff.length],['Annual leave policy',ALLOW+' days']].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}</div>
   <button class="cta alt" id="reset">Reset demo data</button>`;
 },
@@ -393,10 +410,10 @@ function form(v,ai){const c=ai?' class="field ai"':' class="field"';return `<for
  <button class="cta" type="submit">Save document</button></form>`}
 
 function render(){
-  const tabOf={person:'people',list:'lists',company:'more',scan:'more',email:'more'};
+  const tabOf={person:'people',list:'lists',company:'more',scan:'more',email:'more',gratuity:'more'};
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==(tabOf[V]||V)?'page':'false'));
   const el=$('#view');el.innerHTML=`<div class="view">${VIEWS[V]()}</div>`;
-  if(V=='people')drawPeople('');
+  if(V=='people')drawPeople('');if(V=='gratuity')calcG();
   const arc=el.querySelector('.arc');if(arc)requestAnimationFrame(()=>requestAnimationFrame(()=>arc.style.strokeDashoffset=arc.dataset.off));
 }
 function drawPeople(q){
@@ -405,6 +422,18 @@ function drawPeople(q){
   $('#sl').innerHTML=list.map(({p,c})=>{const s=STATUS[p.status];return `<button class="item" data-person="${p.id}">${av(p)}<span><span class="t">${esc(p.name)}</span><span class="s">${esc(p.role)} · ${esc(p.dept)}</span></span><span class="tr">${s?`<span class="pill bg-${s[0]} ${s[0]}">${s[1]}</span>`:c.red?`<span class="pill bg-red red">${c.red} expired</span>`:c.org?`<span class="pill bg-org org">${c.org} due</span>`:''}${CHEV}</span></button>`}).join('')||'<div class="empty">No results</div>';
 }
 
+function calcG(){
+  const el=$('#gres');if(!el)return;const sd=$('#gs').value,ld=$('#gl').value,b=+$('#gb').value||0,u=Math.max(0,+($('#gu')?.value)||0);
+  const card=h=>`<div class="hero" style="grid-template-columns:1fr;text-align:left;justify-items:stretch;margin-top:12px;padding:20px">${h}</div>`;
+  if(!sd||!ld||ld<sd){el.innerHTML=card('<p style="margin:0">Choose a last day after the start date.</p>');return}
+  const dd=Math.max(0,span(sd,ld)-u),yrs=dd/365,y=Math.floor(yrs),mo=Math.floor((dd-y*365)/30.42);
+  const svc=`${y} yr${y==1?'':'s'} ${mo} mo · ${dd.toLocaleString('en-US')} days`;
+  const line=(k,v,bold)=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;${bold?'font-weight:700;border-top:.5px solid var(--sep);margin-top:6px;padding-top:12px':''}"><span style="color:${bold?'var(--ink)':'var(--mut)'}">${k}</span><span>${v}</span></div>`;
+  if(gj=='difc'){const r=yrs>=5?8.33:5.83;el.innerHTML=card(`<span class="mh">Monthly DEWS contribution</span><b style="display:block;font-size:40px;letter-spacing:-.03em;margin:6px 0 10px">${aed(b*r/100)}</b>${line('Service',svc)}${line('Minimum rate',r+'% of basic')}${line('Per year',aed(b*r/100*12),true)}`);return}
+  if(yrs<1){el.innerHTML=card(`<span class="mh">Estimated gratuity</span><b style="display:block;font-size:40px;letter-spacing:-.03em;margin:6px 0 10px">AED 0</b>${line('Service',svc)}<p class="note" style="margin:8px 0 0">Under one year of continuous service, so no gratuity is due.</p>`);return}
+  const day=b/30,a=Math.min(yrs,5)*21*day,c=Math.max(0,yrs-5)*30*day,cap=24*b,tot=Math.min(a+c,cap);
+  el.innerHTML=card(`<span class="mh">Estimated gratuity</span><b style="display:block;font-size:40px;letter-spacing:-.03em;margin:6px 0 10px;color:var(--blue)">${aed(tot)}</b>${line('Service',svc)}${line('Daily basic (÷ 30)',aed(day))}${line('First 5 yrs × 21 days',aed(a))}${yrs>5?line('After 5 yrs × 30 days',aed(c)):''}${a+c>cap?line('Two-year cap applied','− '+aed(a+c-cap)):''}${line('Total',aed(tot),true)}`);
+}
 let tt;
 function toast(msg,undo){clearTimeout(tt);$('#ov').querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${msg}</span>${undo?'<button>Undo</button>':''}`;$('#ov').append(t);if(undo)t.querySelector('button').onclick=()=>{undo();save();t.remove();render()};tt=setTimeout(()=>t.remove(),4500)}
 function sheet(html,onClick,first){
@@ -474,6 +503,8 @@ document.addEventListener('click',e=>{
   if(b=t.closest('[data-appr],[data-decl]')){const id=b.dataset.appr||b.dataset.decl,l=S.leave.find(x=>x.id==id);if(!l)return;const old=l.status;l.status=b.dataset.appr?'approved':'declined';save();render();toast(`${esc(nm(l.who))}’s leave ${l.status}`,()=>{l.status=old});return}
   if(b=t.closest('[data-newl]')){leaveSheet(b.dataset.newl);return}
   if(b=t.closest('[data-person]')){if(b.dataset.ptab){ptab=b.dataset.ptab;go.keep=true}go('person',b.dataset.person);return}
+  if(b=t.closest('[data-grat]')){go('gratuity',b.dataset.grat);return}
+  if(b=t.closest('[data-gj]')){const cur=$('#ge')?.value;gj=b.dataset.gj;V='gratuity';arg=cur;render();return}
   if(b=t.closest('[data-pt]')){ptab=b.dataset.pt;render();return}
   if(b=t.closest('[data-lt]')){ltab=b.dataset.lt;render();return}
   if(b=t.closest('[data-list]')){go('list',b.dataset.list);return}
@@ -487,7 +518,8 @@ document.addEventListener('click',e=>{
   if(t.id=='copy'){const txt=document.querySelector('.mail').innerText;navigator.clipboard?.writeText(txt).then(()=>toast('Email copied'),()=>toast('Copy isn’t allowed here'));return}
   if(t.id=='reset'){S=seed();save();filter='act';go('dash');toast('Demo data reset');return}
 });
-document.addEventListener('input',e=>{if(e.target.id=='q')drawPeople(e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id=='q')drawPeople(e.target.value);if(['gs','gl','gb','gu'].includes(e.target.id))calcG()});
+document.addEventListener('change',e=>{if(e.target.id=='ge'){const q=person(e.target.value);if(q){$('#gs').value=q.joined;$('#gb').value=basicOf(q);calcG()}}});
 document.addEventListener('submit',e=>{
   if(e.target.id!='df')return;e.preventDefault();const f=e.target;
   const who=f.querySelector('#fo').value,type=f.querySelector('#ft').value.trim(),exp=f.querySelector('#fe').value;
