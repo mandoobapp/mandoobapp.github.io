@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mandoob</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mandoob"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0E8F6B">
-<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
+<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker, viewable as HR, a line manager or an employee. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#86868b,#98989d);--sep:light-dark(rgb(60 60 67/.14),rgb(84 84 88/.5));--blue:light-dark(#0E8F6B,#2FC08F);--red:light-dark(#ff3b30,#ff453a);--org:light-dark(#ff9500,#ff9f0a);--grn:light-dark(#12A57A,#34D399);--bar:light-dark(rgb(249 249 249/.78),rgb(22 22 23/.78));--sh:light-dark(0 1px 2px rgb(0 0 0/.04),0 0 0 transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -26,9 +26,12 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px}
 .logo span{display:flex;flex-direction:column;gap:3px;line-height:1.1}.logo small{font-size:11px;font-weight:500;color:var(--mut);letter-spacing:0}
 .logo i{width:32px;height:32px;display:block}.logo i svg{width:100%;height:100%;display:block}.wm{height:19px;width:auto;display:block;color:var(--ink)}
-.co{font-size:14px;color:var(--mut)}
+.co{font-size:14px;color:var(--mut)}.role{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 6px 0 4px;border-radius:99px;background:var(--card2);color:var(--ink);font-weight:500;font-size:14px}.role .av{width:26px;height:26px;font-size:11px}.role svg{width:10px;color:var(--mut)}
+.rolepick{display:grid;gap:8px;margin-top:8px}.rolepick button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--card);border-radius:14px;padding:12px 14px;border:2px solid transparent}.rolepick button[aria-pressed=true]{border-color:var(--blue)}.rolepick b{display:block;font-weight:600}.rolepick small{color:var(--mut);font-size:14px}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.qa button{background:var(--card);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);box-shadow:var(--sh)}.qa i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}.qa i svg{width:20px;height:20px}
+.greet{font-size:15px;color:var(--mut);margin:0}
 </style>
-<div class="top"><div class="wrap"><div class="logo"><i><svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="18" fill="#0E8F6B"/><circle cx="40" cy="40" r="27" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="round"/><circle cx="40" cy="40" r="20" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M30 41 L37 48 L51 32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg class="wm" viewBox="4 30 380 76" aria-label="mandoob"><g transform="translate(10,0)" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M0 60V100M0 73A13 13 0 0 1 26 73V100M26 73A13 13 0 0 1 52 73V100"/><circle cx="86" cy="80" r="20"/><path d="M106 60V100"/><path d="M120 60V100M120 74A14 14 0 0 1 148 74V100"/><circle cx="182" cy="80" r="20"/><path d="M202 36V100"/><circle cx="236" cy="80" r="20"/><circle cx="290" cy="80" r="20" stroke="var(--blue)"/><path d="M281 81L287 87L298 73" stroke="var(--blue)" stroke-width="6"/><path d="M324 36V100"/><circle cx="344" cy="80" r="20"/></g></svg><small>Your digital PRO</small></span></div><div class="co">Al Noor Trading LLC</div></div></div>
+<div class="top"><div class="wrap"><div class="logo"><i><svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="18" fill="#0E8F6B"/><circle cx="40" cy="40" r="27" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="round"/><circle cx="40" cy="40" r="20" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M30 41 L37 48 L51 32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><svg class="wm" viewBox="4 30 380 76" aria-label="mandoob"><g transform="translate(10,0)" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M0 60V100M0 73A13 13 0 0 1 26 73V100M26 73A13 13 0 0 1 52 73V100"/><circle cx="86" cy="80" r="20"/><path d="M106 60V100"/><path d="M120 60V100M120 74A14 14 0 0 1 148 74V100"/><circle cx="182" cy="80" r="20"/><path d="M202 36V100"/><circle cx="236" cy="80" r="20"/><circle cx="290" cy="80" r="20" stroke="var(--blue)"/><path d="M281 81L287 87L298 73" stroke="var(--blue)" stroke-width="6"/><path d="M324 36V100"/><circle cx="344" cy="80" r="20"/></g></svg><small>Your digital PRO</small></span></div><button class="co role" id="rolebtn" aria-label="Switch view"></button></div></div>
 
 <style>
 main{padding:28px 0 calc(120px + env(safe-area-inset-bottom))}
@@ -86,13 +89,13 @@ main{padding:28px 0 calc(120px + env(safe-area-inset-bottom))}
 .tabs button[aria-current=page]{color:var(--blue)}
 @media(min-width:760px){.tabs{left:50%;right:auto;bottom:20px;transform:translateX(-50%);border-radius:22px;border:.5px solid var(--sep);box-shadow:0 10px 30px rgb(0 0 0/.12);width:520px}.tabs .wrap{padding:0 8px}}
 </style>
-<nav class="tabs" id="nav"><div class="wrap">
+<nav class="tabs" id="nav"><div class="wrap"></div></nav><template id="navsrc">
 <button data-v="dash"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>Summary</button>
 <button data-v="people"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6c0 .6-.4 1-1 1h-11c-.6 0-1-.4-1-1z"/><circle cx="17" cy="9" r="2.8" opacity=".55"/><path d="M16.5 13.6c3 .1 5 2.2 5 5.2 0 .5-.4.9-.9.9h-3.4c.3-2.3-.1-4.4-.7-6.1z" opacity=".55"/></svg>People</button>
 <button data-v="leave"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2.5a1 1 0 011 1V5h8V3.5a1 1 0 112 0V5h.5A2.5 2.5 0 0121 7.5v11a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 18.5v-11A2.5 2.5 0 015.5 5H6V3.5a1 1 0 011-1z"/><path d="M8 13.2l2.6 2.6L16 10.6" fill="none" stroke="var(--bar)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Leave</button>
 <button data-v="lists"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="16" height="18" rx="3"/><g fill="none" stroke="var(--bar)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8.5l1.2 1.2 2-2.2M13 8.8h4M7.5 14l1.2 1.2 2-2.2M13 14.3h4"/></g></svg>Checklists</button>
 <button data-v="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9.5"/><g fill="var(--bar)"><circle cx="7.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16.5" cy="12" r="1.6"/></g></svg>More</button>
-</div></nav>
+</template><nav hidden><div></div></nav>
 
 <style>
 .samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -232,12 +235,19 @@ function seed(){
   const leave=[L('s3','Annual',20,24,'pending'),L('s7','Sick',-1,0,'pending'),L('s5','Annual',-1,3,'approved'),L('s1','Annual',-60,-51,'approved'),L('s2','Annual',-30,-27,'approved'),L('s8','Annual',35,48,'approved'),L('s0','Sick',-12,-12,'approved')];
   const mk=(who,kind,done)=>({id:'c'+n++,who,kind,items:(kind=='on'?ONB:OFF).map((x,i)=>({t:x[0],own:x[1],done:i<done}))});
   const lists=[mk('s12','on',3),mk('s9','off',2)];
-  return {v:2,staff,docs,leave,lists,n};
+  return {v:2,staff,docs,leave,lists,n,letters:[{id:'r1',who:'s1',type:'Salary certificate',purpose:'Bank loan application',status:'ready',on:ds(-6)},{id:'r2',who:'s3',type:'No objection certificate (NOC)',purpose:'Driving licence',status:'requested',on:ds(-1)}]};
 }
 const KEY='mandoob-demo-v2';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||S.v!==2)S=seed();
+if(!S.letters)S.letters=[{id:'r1',who:'s1',type:'Salary certificate',purpose:'Bank loan application',status:'ready',on:ds(-6)},{id:'r2',who:'s3',type:'No objection certificate (NOC)',purpose:'Driving licence',status:'requested',on:ds(-1)}];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let R='hr';try{R=localStorage.getItem('mandoob-role')||'hr'}catch(e){}
+const PERSONA={hr:'s10',mgr:'s0',emp:'s1'};
+const meP=()=>person(PERSONA[R]);
+const teamIds=()=>{const m=meP();return S.staff.filter(p=>m&&p.mgr==m.name).map(p=>p.id)};
+const inScope=id=>R=='hr'||teamIds().includes(id);
+const LV=()=>S.leave.filter(l=>inScope(l.who));
 const person=o=>S.staff.find(p=>p.id==o);
 const nm=o=>o=='co'?'Al Noor Trading':(person(o)||{}).name||'Unknown';
 const sorted=a=>[...a].sort((x,y)=>x.exp.localeCompare(y.exp));
@@ -274,8 +284,8 @@ let V='dash',arg=null,filter='act',ptab='details',ltab='requests';
 function go(v,a){V=v;arg=a??null;if(v=='person'&&a!==undefined&&a!==null&&!go.keep)ptab='details';go.keep=false;render();window.scrollTo({top:0})}
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v=='dash')filter='act';go(b.dataset.v)}});
 
-function docItem(d,showOwner){const s=st(d.exp);
-  return `<button class="item" data-renew="${d.id}">${tile(iconFor(d.type),s)}<span><span class="t">${esc(d.type)}</span><span class="s">${showOwner?esc(nm(d.owner)):s=='grn'?'Valid':'Expires '+fmt(d.exp)}</span></span><span class="tr">${s=='grn'?`<span style="color:var(--mut)">${fmt(d.exp)}</span>`:`<span class="pill bg-${s} ${s}">${lab(d.exp)}</span>`}${CHEV}</span></button>`}
+function docItem(d,showOwner,emp){const s=st(d.exp);
+  return `<button class="item" ${emp?'data-upl':'data-renew'}="${d.id}">${tile(iconFor(d.type),s)}<span><span class="t">${esc(d.type)}</span><span class="s">${showOwner?esc(nm(d.owner)):s=='grn'?'Valid':'Expires '+fmt(d.exp)}</span></span><span class="tr">${s=='grn'?`<span style="color:var(--mut)">${fmt(d.exp)}</span>`:`<span class="pill bg-${s} ${s}">${lab(d.exp)}</span>`}${CHEV}</span></button>`}
 function leaveRow(l,acts){const p=person(l.who);if(!p)return '';const d=span(l.from,l.to);const cls=l.status=='approved'?'grn':l.status=='declined'?'red':'org';
   return `<div class="lrow"><div class="item">${av(p)}<span><span class="t">${esc(p.name)}</span><span class="s">${esc(l.type)} · ${fmtS(l.from)}${l.from!=l.to?' – '+fmtS(l.to):''} · ${d} day${d>1?'s':''}</span></span><span class="tr"><span class="pill bg-${cls} ${cls}">${l.status[0].toUpperCase()+l.status.slice(1)}</span></span></div>${acts&&l.status=='pending'?`<div class="acts"><button class="ok" data-appr="${l.id}">Approve</button><button class="no" data-decl="${l.id}">Decline</button></div>`:''}</div>`}
 function listItem(c){const p=person(c.who);if(!p)return '';const k=pct(c);const done=c.items.filter(i=>i.done).length;
@@ -314,24 +324,24 @@ person(){
   let body='';
   if(ptab=='details')body=`<div class="group" style="margin-top:12px">${[['Role',p.role],['Team',p.dept],['Line manager',p.mgr],['Start date',fmt(p.joined)],['Time at company',p.joined>TODAY?'Starts in '+days(p.joined)+' days':tenure(p.joined)],['Contract',p.contract],['Nationality',p.nat]].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}</div>
     ${chk.length?`<h3 class="sec">Checklists</h3><div class="group">${chk.map(listItem).join('')}</div>`:''}
-    <button class="cta alt" data-grat="${p.id}">Calculate end-of-service</button>${p.status=='active'?`<button class="cta alt" data-offb="${p.id}" style="color:var(--red)">Start offboarding</button>`:''}`;
+    ${R=='hr'?`<button class="cta alt" data-grat="${p.id}">Calculate end-of-service</button>`:''}${p.status=='active'&&R=='hr'?`<button class="cta alt" data-offb="${p.id}" style="color:var(--red)">Start offboarding</button>`:''}`;
   if(ptab=='docs')body=`<h3 class="sec">${bad?`${bad} need${bad>1?'':'s'} attention`:'All documents valid'}</h3><div class="group">${docs.map(d=>docItem(d,false)).join('')||'<div class="empty">No documents yet</div>'}</div>`;
   if(ptab=='leave')body=`<div class="tiles"><div class="tile2"><span>Annual leave left</span><b>${Math.max(0,ALLOW-used)}</b><span>of ${ALLOW} days this year</span></div><div class="tile2"><span>Taken this year</span><b>${used}</b><span>annual days</span></div></div>
-    <h3 class="sec">History</h3><div class="group">${lv.map(l=>leaveRow(l,true)).join('')||'<div class="empty">No leave yet</div>'}</div><button class="cta" data-newl="${p.id}">Request leave</button>`;
-  return `${BACK('people','People')}
+    <h3 class="sec">History</h3><div class="group">${lv.map(l=>leaveRow(l,true)).join('')||'<div class="empty">No leave yet</div>'}</div>${R=='hr'?`<button class="cta" data-newl="${p.id}">Request leave</button>`:''}`;
+  return `${R=='mgr'?BACK('team','Team'):BACK('people','People')}
   <div style="display:flex;gap:16px;align-items:center;margin-bottom:4px">${av(p,64)}<div><h1 class="lt" style="margin:0">${esc(p.name)}</h1><p class="lede" style="margin:2px 0 0">${esc(p.role)}${stl?` · <span class="${stl[0]}">${stl[1]}</span>`:''}</p></div></div>
   <div class="seg" role="group" aria-label="Profile sections">${[['details','Details'],['docs','Documents'],['leave','Leave']].map(([k,l])=>`<button data-pt="${k}" aria-pressed="${ptab==k}">${l}</button>`).join('')}</div>${body}`;
 },
 leave(){
-  const pend=S.leave.filter(l=>l.status=='pending').sort((a,b)=>a.from.localeCompare(b.from));
-  const up=S.leave.filter(l=>l.status=='approved'&&l.to>=TODAY).sort((a,b)=>a.from.localeCompare(b.from));
-  const past=S.leave.filter(l=>l.status!='pending'&&l.to<TODAY).sort((a,b)=>b.from.localeCompare(a.from));
+  const pend=LV().filter(l=>l.status=='pending').sort((a,b)=>a.from.localeCompare(b.from));
+  const up=LV().filter(l=>l.status=='approved'&&l.to>=TODAY).sort((a,b)=>a.from.localeCompare(b.from));
+  const past=LV().filter(l=>l.status!='pending'&&l.to<TODAY).sort((a,b)=>b.from.localeCompare(a.from));
   let body;
   if(ltab=='requests')body=`<h3 class="sec">Waiting for approval</h3><div class="group">${pend.map(l=>leaveRow(l,true)).join('')||'<div class="empty">No requests waiting</div>'}</div>
     <h3 class="sec">Upcoming and current</h3><div class="group">${up.map(l=>leaveRow(l)).join('')||'<div class="empty">Nothing booked</div>'}</div>
     <h3 class="sec">Past</h3><div class="group">${past.map(l=>leaveRow(l)).join('')||'<div class="empty">No past leave</div>'}</div>`;
-  else body=`<h3 class="sec">Annual leave left this year</h3><div class="group">${[...S.staff].map(p=>({p,u:usedAnnual(p.id)})).sort((a,b)=>(ALLOW-a.u)-(ALLOW-b.u)).map(({p,u})=>`<button class="item" data-person="${p.id}" data-ptab="leave">${av(p)}<span><span class="t">${esc(p.name)}</span><span class="bar"><i style="width:${Math.max(0,(ALLOW-u)/ALLOW*100)}%"></i></span></span><span class="tr">${Math.max(0,ALLOW-u)} days${CHEV}</span></button>`).join('')}</div><p class="note">Sample policy of ${ALLOW} days a year. Each company sets its own.</p>`;
-  return `<div class="hdr"><div><h1 class="lt">Leave</h1><p class="lede">${pend.length} waiting · ${offToday().length} off today</p></div><button class="plus" data-newl="" aria-label="New leave request">${PLUS}</button></div>
+  else body=`<h3 class="sec">Annual leave left this year</h3><div class="group">${[...S.staff.filter(p=>inScope(p.id))].map(p=>({p,u:usedAnnual(p.id)})).sort((a,b)=>(ALLOW-a.u)-(ALLOW-b.u)).map(({p,u})=>`<button class="item" data-person="${p.id}" data-ptab="leave">${av(p)}<span><span class="t">${esc(p.name)}</span><span class="bar"><i style="width:${Math.max(0,(ALLOW-u)/ALLOW*100)}%"></i></span></span><span class="tr">${Math.max(0,ALLOW-u)} days${CHEV}</span></button>`).join('')}</div><p class="note">Sample policy of ${ALLOW} days a year. Each company sets its own.</p>`;
+  return `<div class="hdr"><div><h1 class="lt">Leave</h1><p class="lede">${R=='mgr'?'Your team · ':''}${pend.length} waiting · ${offToday().length} off today</p></div>${R=='hr'?`<button class="plus" data-newl="" aria-label="New leave request">${PLUS}</button>`:''}</div>
   <div class="seg" role="group" aria-label="Leave sections">${[['requests','Requests'],['bal','Balances']].map(([k,l])=>`<button data-lt="${k}" aria-pressed="${ltab==k}">${l}</button>`).join('')}</div>${body}`;
 },
 lists(){
@@ -364,7 +374,7 @@ gratuity(){
 more(){
   const row=(go,ic,t,s)=>`<button class="item" data-go="${go}">${tile(ic,'acc')}<span><span class="t">${t}</span><span class="s">${s}</span></span><span class="tr">${CHEV}</span></button>`;
   return `<h1 class="lt">More</h1><p class="lede">Company, tools and settings</p>
-  <div class="group">${row('company','bld','Company documents','Licences, registrations, policies')}${row('scan','scan','Scan a document','AI reads names and expiry dates')}${row('email','mail','Reminder emails','Weekly digest and alerts')}${row('gratuity','list','End-of-service calculator','Gratuity and DIFC DEWS')}</div>
+  <div class="group">${row('company','bld','Company documents','Licences, registrations, policies')}${row('scan','scan','Scan a document','AI reads names and expiry dates')}${row('email','mail','Reminder emails','Weekly digest and alerts')}${row('gratuity','list','End-of-service calculator','Gratuity and DIFC DEWS')}${row('hletters','mail','Letter requests',`${S.letters.filter(l=>l.status=='requested').length} waiting`)}</div>
   <h3 class="sec">Company</h3><div class="group">${[['Name','Al Noor Trading LLC'],['Jurisdiction','Dubai mainland'],['Employees',S.staff.length],['Annual leave policy',ALLOW+' days']].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}</div>
   <button class="cta alt" id="reset">Reset demo data</button>`;
 },
@@ -410,7 +420,7 @@ function form(v,ai){const c=ai?' class="field ai"':' class="field"';return `<for
  <button class="cta" type="submit">Save document</button></form>`}
 
 function render(){
-  const tabOf={person:'people',list:'lists',company:'more',scan:'more',email:'more',gratuity:'more'};
+  drawNav();const tabOf={person:R=='mgr'?'team':'people',list:'lists',company:'more',scan:'more',email:'more',gratuity:'more',hletters:'more',edocs:R=='mgr'?'ehome':'edocs',eleave:R=='mgr'?'ehome':'eleave',letters:R=='mgr'?'ehome':'letters'};
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==(tabOf[V]||V)?'page':'false'));
   const el=$('#view');el.innerHTML=`<div class="view">${VIEWS[V]()}</div>`;
   if(V=='people')drawPeople('');if(V=='gratuity')calcG();
@@ -457,14 +467,14 @@ function renewSheet(id){
 }
 function leaveSheet(who){
   sheet(`<h2>New leave request</h2><p class="who">Requests go to the line manager for approval.</p>
-  <div class="group"><div class="field"><label for="lw">Employee</label><select id="lw">${S.staff.map(p=>`<option value="${p.id}"${p.id==who?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+  <div class="group"><div class="field"><label for="lw">Employee</label><select id="lw"${R!='hr'?' disabled':''}>${S.staff.map(p=>`<option value="${p.id}"${p.id==who?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
   <div class="field"><label for="lty">Type</label><select id="lty">${LTYPES.map(t=>`<option>${t}</option>`).join('')}</select></div>
   <div class="field"><label for="lf">From</label><input id="lf" type="date" value="${ds(7)}"></div>
   <div class="field"><label for="lto">To</label><input id="lto" type="date" value="${ds(9)}"></div></div>
   <p class="note" id="ld"></p><button class="cta" data-ok>Submit request</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{
     if(!e.target.closest('[data-ok]'))return;const f=m.querySelector('#lf').value,t=m.querySelector('#lto').value;
     if(!f||!t||t<f){m.querySelector('#ld').textContent='Choose an end date on or after the start date.';m.querySelector('#ld').style.color='var(--red)';return}
-    const l={id:'l'+S.n++,who:m.querySelector('#lw').value,type:m.querySelector('#lty').value,from:f,to:t,status:'pending'};S.leave.push(l);save();close();ltab='requests';go('leave');toast(`Request sent · ${span(f,t)} day${span(f,t)>1?'s':''}`,()=>{S.leave=S.leave.filter(x=>x!==l)});
+    const l={id:'l'+S.n++,who:m.querySelector('#lw').value,type:m.querySelector('#lty').value,from:f,to:t,status:'pending'};S.leave.push(l);save();close();ltab='requests';go(R=='hr'?'leave':'eleave');toast(`Request sent · ${span(f,t)} day${span(f,t)>1?'s':''}`,()=>{S.leave=S.leave.filter(x=>x!==l)});
   },'#lw');
   const m=$('#ov').lastElementChild;const upd=()=>{const f=m.querySelector('#lf').value,t=m.querySelector('#lto').value,el=m.querySelector('#ld');el.style.color='';el.textContent=f&&t&&t>=f?`${span(f,t)} calendar day${span(f,t)>1?'s':''}`:''};m.addEventListener('input',upd);upd();
 }
@@ -527,6 +537,108 @@ document.addEventListener('submit',e=>{
   toast(`Saved · ${esc(d.type)}, ${fmt(d.exp)}`);
   if(d.owner=='co')go('company');else{ptab='docs';go.keep=true;go('person',d.owner)}
 });
+const NAVS={hr:[['dash','Summary','dash'],['people','People','people'],['leave','Leave','leave'],['lists','Checklists','lists'],['more','More','more']],
+ mgr:[['mdash','Summary','dash'],['team','Team','people'],['leave','Leave','leave'],['ehome','Me','more']],
+ emp:[['ehome','Home','dash'],['edocs','Documents','lists'],['eleave','Leave','leave'],['letters','Letters','more']]};
+const ROLES={hr:['HR admin','Sees everyone, salaries, checklists and settings'],mgr:['Line manager','Sees and approves their own team'],emp:['Employee','Sees only their own information']};
+const NSRC=document.getElementById('navsrc').content;
+let navFor=null;
+function drawNav(){
+  const rb=$('#rolebtn'),m=meP();
+  if(rb&&m)rb.innerHTML=`${av(m)}<span>${ROLES[R][0].split(' ')[0]=='Line'?'Manager':ROLES[R][0].replace(' admin','')}</span><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 1l4 4 4-4"/></svg>`;
+  if(navFor===R)return;navFor=R;
+  const w=$('#nav .wrap');w.style.gridTemplateColumns=`repeat(${NAVS[R].length},minmax(0,1fr))`;
+  w.innerHTML=NAVS[R].map(([v,l,ic])=>`<button data-v="${v}">${NSRC.querySelector(`[data-v=${ic}] svg`).outerHTML}${l}</button>`).join('');
+}
+function roleSheet(){
+  sheet(`<h2>View Mandoob as</h2><p class="who">Each person sees a different version of the same app.</p><div class="rolepick">${['hr','mgr','emp'].map(k=>{const q=person(PERSONA[k]);return `<button data-role="${k}" aria-pressed="${R==k}">${av(q)}<span><b>${ROLES[k][0]} · ${esc(q.name)}</b><small>${ROLES[k][1]}</small></span>${R==k?'<span class="grn">✓</span>':''}</button>`}).join('')}</div><button class="cta alt" data-x>Close</button>`,(e,m,close)=>{
+    const b=e.target.closest('[data-role]');if(!b)return;R=b.dataset.role;try{localStorage.setItem('mandoob-role',R)}catch(_){}close();filter='act';go(NAVS[R][0][0]);toast(`Now viewing as ${esc(meP().name)}`);
+  },'[data-role][aria-pressed=true]');
+}
+const hour=new Date().getHours();
+const greet=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+const LETTERS=['Salary certificate','No objection certificate (NOC)','Experience letter','Employment confirmation letter'];
+function letterRow(l,hr){const p=person(l.who);if(!p)return '';const ok=l.status=='ready';
+  return `<div class="lrow"><div class="item">${hr?av(p):tile('mail',ok?'grn':'org')}<span><span class="t">${esc(l.type)}</span><span class="s">${hr?esc(p.name)+' · ':''}${esc(l.purpose||'No purpose given')} · ${fmtS(l.on)}</span></span><span class="tr"><span class="pill bg-${ok?'grn':'org'} ${ok?'grn':'org'}">${ok?'Ready':'Requested'}</span></span></div>${hr&&!ok?`<div class="acts"><button class="ok" data-ready="${l.id}">Mark ready</button></div>`:''}</div>`}
+function letterSheet(type){
+  sheet(`<h2>Ask HR for a letter</h2><p class="who">HR gets your request straight away and lets you know when it’s ready.</p>
+  <div class="group"><div class="field"><label for="rt">Letter</label><select id="rt">${LETTERS.map(t=>`<option${t==type?' selected':''}>${t}</option>`).join('')}</select></div>
+  <div class="field"><label for="rp">Purpose</label><input id="rp" placeholder="e.g. Bank account opening"></div>
+  <div class="field"><label for="ra">Addressed to</label><input id="ra" placeholder="e.g. Emirates NBD"></div></div>
+  <button class="cta" data-ok>Send request</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{
+    if(!e.target.closest('[data-ok]'))return;const pu=m.querySelector('#rp').value.trim(),to=m.querySelector('#ra').value.trim();
+    const l={id:'r'+S.n++,who:meP().id,type:m.querySelector('#rt').value,purpose:[pu,to&&'for '+to].filter(Boolean).join(' '),status:'requested',on:TODAY};S.letters.push(l);save();close();go('letters');toast('Request sent to HR',()=>{S.letters=S.letters.filter(x=>x!==l)});
+  },'#rt');
+}
+function uploadSheet(id){
+  const d=S.docs.find(x=>x.id==id);if(!d)return;const s=st(d.exp);
+  sheet(`<div style="display:flex;gap:14px;align-items:center">${tile(iconFor(d.type),s)}<h2>${esc(d.type)}</h2></div>
+  <p class="who">${s=='red'?`<span class="red">Expired ${fmt(d.exp)}</span>`:s=='org'?`<span class="org">Expires ${fmt(d.exp)}</span>`:`Valid until ${fmt(d.exp)}`}. Renewed it? Send a photo and HR will update your record.</p>
+  <div class="group"><div class="field"><label for="uf">Photo</label><input id="uf" type="file" accept="image/*" style="font-size:14px"></div>
+  <div class="field"><label for="ue">New expiry</label><input id="ue" type="date" value="${addY(d.exp,2)}"></div></div>
+  <button class="cta" data-ok>Send to HR</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{
+    if(!e.target.closest('[data-ok]'))return;const v=m.querySelector('#ue').value;if(!v)return;const old=d.exp;d.exp=v;save();close();render();toast('Sent to HR · record updated',()=>{d.exp=old});
+  });
+}
+Object.assign(VIEWS,{
+mdash(){
+  const m=meP(),ids=teamIds(),pend=LV().filter(l=>l.status=='pending'),off=offToday().filter(l=>ids.includes(l.who));
+  const docs=sorted(S.docs.filter(d=>ids.includes(d.owner)&&st(d.exp)!='grn'));
+  return `<p class="greet">${greet}</p><h1 class="lt">${esc(m.name.split(' ')[0])}’s team</h1><p class="lede">${ids.length} people report to you</p>
+  <div class="tiles"><button class="tile2" data-go="leave"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.cal}</svg></i><b>${pend.length}</b><span>Leave to approve</span></button><button class="tile2" data-go="team"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.id}</svg></i><b>${docs.length}</b><span>Team documents due</span></button></div>
+  <h3 class="sec">Waiting for you</h3><div class="group">${pend.map(l=>leaveRow(l,true)).join('')||'<div class="empty">Nothing to approve</div>'}</div>
+  <h3 class="sec">Off today</h3><div class="group">${off.map(l=>{const q=person(l.who);return `<button class="item" data-person="${q.id}">${av(q)}<span><span class="t">${esc(q.name)}</span><span class="s">${esc(l.type)} leave · back ${fmtS(ds(days(l.to)+1))}</span></span><span class="tr">${CHEV}</span></button>`}).join('')||'<div class="empty">Your whole team is in</div>'}</div>
+  <h3 class="sec">Team documents expiring</h3><div class="group">${docs.map(d=>docItem(d,true)).join('')||'<div class="empty">All valid</div>'}</div>
+  <p class="note">Managers see their own team only. Salaries and other teams stay hidden.</p>`;
+},
+team(){
+  const ids=teamIds();
+  return `<h1 class="lt">Team</h1><p class="lede">${ids.length} people</p><div class="group">${S.staff.filter(p=>ids.includes(p.id)).map(p=>{const c=S.docs.filter(d=>d.owner==p.id&&st(d.exp)!='grn').length;const on=offToday().some(l=>l.who==p.id);return `<button class="item" data-person="${p.id}">${av(p)}<span><span class="t">${esc(p.name)}</span><span class="s">${esc(p.role)}${on?' · <span class="org">Off today</span>':''}</span></span><span class="tr">${c?`<span class="pill bg-org org">${c} due</span>`:''}${CHEV}</span></button>`}).join('')}</div>`;
+},
+ehome(){
+  const m=meP(),docs=sorted(S.docs.filter(d=>d.owner==m.id)),next=docs[0],left=Math.max(0,ALLOW-usedAnnual(m.id));
+  const mine=S.leave.filter(l=>l.who==m.id&&l.to>=TODAY&&l.status!='declined').sort((a,b)=>a.from.localeCompare(b.from));
+  const lt=S.letters.filter(l=>l.who==m.id).sort((a,b)=>b.on.localeCompare(a.on)).slice(0,2);
+  const due=docs.filter(d=>st(d.exp)!='grn');
+  return `<p class="greet">${greet}</p><h1 class="lt">${esc(m.name.split(' ')[0])}</h1><p class="lede">${esc(m.role)} · Al Noor Trading</p>
+  <div class="tiles"><button class="tile2" data-go="eleave"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.cal}</svg></i><b>${left}</b><span>Annual leave days left</span></button><button class="tile2" data-go="edocs"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.id}</svg></i><b class="${next?st(next.exp):''}">${next?(days(next.exp)<0?'Expired':days(next.exp)+'d'):'—'}</b><span>${next?esc(next.type)+' expiry':'No documents'}</span></button></div>
+  <div class="qa"><button data-newl="${m.id}"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.cal}</svg></i>Request leave</button><button data-ltr=""><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.mail}</svg></i>Ask for a letter</button><button data-go="edocs"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.scan}</svg></i>Upload document</button></div>
+  ${due.length?`<h3 class="sec">Needs your attention</h3><div class="group">${due.map(d=>docItem(d,false,true)).join('')}</div>`:''}
+  <h3 class="sec">Upcoming leave</h3><div class="group">${mine.map(l=>leaveRow(l)).join('')||'<div class="empty">Nothing booked</div>'}</div>
+  ${lt.length?`<h3 class="sec">Letters</h3><div class="group">${lt.map(l=>letterRow(l)).join('')}</div>`:''}`;
+},
+edocs(){
+  const m=meP(),docs=sorted(S.docs.filter(d=>d.owner==m.id));
+  return `${R=='mgr'?BACK('ehome','Me'):''}<h1 class="lt">My documents</h1><p class="lede">We’ll remind you before anything expires. Tap a document to send HR a renewed copy.</p><div class="group">${docs.map(d=>docItem(d,false,true)).join('')||'<div class="empty">No documents yet</div>'}</div>`;
+},
+eleave(){
+  const m=meP(),used=usedAnnual(m.id),lv=S.leave.filter(l=>l.who==m.id).sort((a,b)=>b.from.localeCompare(a.from));
+  return `${R=='mgr'?BACK('ehome','Me'):''}<h1 class="lt">My leave</h1><p class="lede">Requests go to ${esc(m.mgr)} for approval.</p>
+  <div class="tiles"><div class="tile2"><span>Annual leave left</span><b>${Math.max(0,ALLOW-used)}</b><span>of ${ALLOW} days this year</span></div><div class="tile2"><span>Taken this year</span><b>${used}</b><span>annual days</span></div></div>
+  <button class="cta" data-newl="${m.id}">Request leave</button>
+  <h3 class="sec">History</h3><div class="group">${lv.map(l=>leaveRow(l)).join('')||'<div class="empty">No leave yet</div>'}</div>`;
+},
+letters(){
+  const m=meP(),mine=S.letters.filter(l=>l.who==m.id).sort((a,b)=>b.on.localeCompare(a.on));
+  return `${R=='mgr'?BACK('ehome','Me'):''}<h1 class="lt">Letters</h1><p class="lede">Request official letters from HR in a few taps.</p>
+  <div class="group">${LETTERS.map(t=>`<button class="item" data-ltr="${esc(t)}">${tile('mail','acc')}<span><span class="t">${esc(t)}</span></span><span class="tr">${CHEV}</span></button>`).join('')}</div>
+  <h3 class="sec">My requests</h3><div class="group">${mine.map(l=>letterRow(l)).join('')||'<div class="empty">No requests yet</div>'}</div>`;
+},
+hletters(){
+  const all=[...S.letters].sort((a,b)=>(a.status=='ready')-(b.status=='ready')||b.on.localeCompare(a.on));
+  return `${BACK('more','More')}<h1 class="lt">Letter requests</h1><p class="lede">From employees, newest first.</p><div class="group">${all.map(l=>letterRow(l,true)).join('')||'<div class="empty">No requests</div>'}</div>`;
+}
+});
+document.getElementById('rolebtn').addEventListener('click',roleSheet);
+document.addEventListener('click',e=>{
+  if(e.target.closest('.scrim'))return;let b;
+  if(b=e.target.closest('[data-upl]')){uploadSheet(b.dataset.upl);e.stopImmediatePropagation();return}
+  if(b=e.target.closest('[data-ltr]')){letterSheet(b.dataset.ltr);return}
+  if(b=e.target.closest('[data-ready]')){const l=S.letters.find(x=>x.id==b.dataset.ready);if(l){l.status='ready';save();render();toast(`${esc(nm(l.who))} has been told it’s ready`,()=>{l.status='requested'})}return}
+},true);
+if(!NAVS[R])R='hr';
+if(R!='hr')V=NAVS[R][0][0];
+
 render();
 }
 
