@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mandoob</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mandoob"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#0E8F6B">
-<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker, viewable as HR, a line manager or an employee, plus HR policies with e-signatures, tasks, payslips, daily reflections, probation tracking, a Bradford factor sickness score, HR letter templates and a KYC record. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
+<meta name="claude:search" content="Mandoob, your digital PRO: a clickable demo of an HR and renewals app for small UAE companies, with employee profiles, leave requests, onboarding and offboarding checklists and a renewal tracker, viewable as HR, a line manager or an employee, plus HR policies with e-signatures, tasks, payslips, daily reflections, probation tracking, a Bradford factor sickness score, a newsfeed, automations, attendance, expenses, a help desk, an org chart, an AI HR assistant, reports, HR letter templates and a KYC record. It tracks staff and company documents such as visas, Emirates IDs and trade licences with red, orange and green expiry statuses, a compliance ring, renewal sheets, a simulated document scan and a reminder email preview. Clean iOS-style design with large titles, grouped lists and a bottom tab bar.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#86868b,#98989d);--sep:light-dark(rgb(60 60 67/.14),rgb(84 84 88/.5));--blue:light-dark(#0E8F6B,#2FC08F);--red:light-dark(#ff3b30,#ff453a);--org:light-dark(#ff9500,#ff9f0a);--grn:light-dark(#12A57A,#34D399);--bar:light-dark(rgb(249 249 249/.78),rgb(22 22 23/.78));--sh:light-dark(0 1px 2px rgb(0 0 0/.04),0 0 0 transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -225,6 +225,33 @@ main.wrap{max-width:none;margin:0;padding:36px 48px 64px 280px}
 .bfhead{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:16px}
 .bfhead b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}.bfhead>div:first-child span{font-size:13px;color:var(--mut);font-weight:600}
 .bfeq{text-align:center}.bfeq span{display:block;font-weight:600}.bfeq small{font-size:12px;color:var(--mut)}
+.feedwrap{display:grid;gap:12px}
+.post{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--sh)}.post.pin{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--blue) 40%,transparent)}
+.post .ph{display:flex;gap:10px;align-items:center}.post .ph b{display:block;font-weight:600}.post .ph small{color:var(--mut);font-size:13px}
+.post h3{font-size:18px;margin:12px 0 4px;letter-spacing:-.02em}.post p{margin:6px 0 0;font-size:16px}
+.pa{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}.react{min-height:34px;padding:0 12px;border-radius:99px;background:var(--card2);color:var(--mut);font-size:14px;font-weight:600}.react.on{color:#ff2d55;background:color-mix(in srgb,#ff2d55 12%,transparent)}
+.ackb{min-height:34px;padding:0 14px;border-radius:99px;background:var(--blue);color:#fff;font-size:14px;font-weight:600}.ackn{font-size:14px;color:var(--mut);font-weight:500}
+.autogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.auto{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh);border:2px solid transparent}.auto.on{border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+.auto b{font-weight:600;line-height:1.3}.aico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}.aico svg{width:22px;height:22px}
+.atrig{font-size:14px;color:var(--mut)}.atrig span{font-weight:600;color:var(--ink)}.atags{display:flex;gap:6px;flex-wrap:wrap}.atags span{font-size:12px;font-weight:600;background:var(--card2);color:var(--mut);padding:2px 8px;border-radius:99px}
+.sw{display:inline-flex;align-items:center;gap:8px;margin-top:auto;cursor:pointer;align-self:flex-start}.sw input{position:absolute;opacity:0;width:1px;height:1px}.sw i{width:50px;height:30px;border-radius:99px;background:var(--card2);position:relative;transition:background .2s;box-shadow:inset 0 0 0 1px var(--sep)}.sw i::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgb(0 0 0/.2);transition:transform .2s}.sw input:checked+i{background:var(--blue)}.sw input:checked+i::after{transform:translateX(20px)}.sw input:focus-visible+i{outline:3px solid var(--blue);outline-offset:2px}.sw em{font-style:normal;font-size:14px;color:var(--mut);font-weight:500}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;position:relative}.rule+.rule::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}.rule b{font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:14px}.steps span{background:var(--card2);padding:3px 10px;border-radius:99px}.steps i{font-style:normal;color:var(--mut)}
+.thr{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);margin-top:8px}.thr input{width:90px;min-height:34px;border:1px solid var(--sep);border-radius:8px;padding:0 8px;background:var(--card2);font-size:15px}
+.okb{min-height:34px;padding:0 14px;border-radius:99px;background:var(--blue);color:#fff;font-size:14px;font-weight:600}.ghostb{min-height:34px;padding:0 14px;border-radius:99px;background:var(--card2);color:var(--grn);font-size:14px;font-weight:600}
+.clock{background:var(--card);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;box-shadow:var(--sh)}.clock>div{display:flex;gap:12px;align-items:center;min-width:0}.clock b{display:block;font-weight:600}.clock small{color:var(--mut);font-size:14px}
+.bigbtn{min-height:48px;padding:0 24px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;font-size:17px}.bigbtn.out{background:var(--card2);color:var(--red)}
+.tree,.tree ul{list-style:none;margin:0;padding:0}.tree ul{margin-left:22px;padding-left:18px;border-left:1.5px solid var(--sep)}.tree li{position:relative;padding:6px 0}.tree ul>li::before{content:"";position:absolute;left:-18px;top:30px;width:16px;border-top:1.5px solid var(--sep)}
+.onode{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:8px 14px 8px 8px;text-align:left;box-shadow:var(--sh);min-height:52px}.onode b{display:block;font-weight:600;font-size:15px}.onode small{color:var(--mut);font-size:13px}.onode em{font-style:normal;font-size:12px;font-weight:600;background:var(--card2);color:var(--mut);border-radius:99px;padding:1px 8px;margin-left:6px}
+.chat{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px}.bub{max-width:85%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.4}.bub.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}.bub.ai{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px;box-shadow:var(--sh)}.bub small{display:block;margin-top:6px;font-size:12px;color:var(--mut)}.bub .link{display:block;margin-top:6px;font-size:14px}
+.sugs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.sugs button{flex:none;min-height:36px;padding:0 14px;border-radius:99px;background:var(--card);color:var(--blue);font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px var(--sep)}
+.askbar{display:flex;gap:8px;margin-top:10px}.askbar input{flex:1;min-height:44px;border-radius:99px;border:1px solid var(--sep);background:var(--card);padding:0 16px;font-size:16px}.askbar .okb{min-height:44px;padding:0 20px}
+.bars{padding:8px 0}.brow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 16px;font-size:14px}.brow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brow div{height:10px;background:var(--card2);border-radius:5px;overflow:hidden}.brow i{display:block;height:100%;border-radius:5px}.brow b{font-weight:600;min-width:2.5em;text-align:right}
+.aisum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:color-mix(in srgb,var(--blue) 8%,var(--card));border-radius:16px;padding:16px;margin-top:4px}.aisum p{margin:0;font-size:15px}
+.rcpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.rcpts button{background:var(--card);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:12px;color:var(--mut)}.rcpts svg{width:100%;height:auto;border-radius:8px}
+.scanline{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:14px;color:var(--mut)}.scanline.done{color:var(--grn);font-weight:600}
+.reply{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;color:var(--mut)}.reply p{margin:4px 0 0;color:var(--ink);font-size:15px}
 .gate{text-align:center;display:grid;justify-items:center;padding:8px 0 4px}.gate .lede{max-width:420px}
 .signed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;margin-top:16px}.signed b{display:block}.signed small{color:var(--mut);font-size:14px}.signed svg{width:22px;height:22px}
 .chkrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;font-size:16px;position:relative;cursor:pointer}.chkrow input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
@@ -574,7 +601,7 @@ document.addEventListener('click',e=>{
   if(b=t.closest('[data-sample]')){runScan(+b.dataset.sample);return}
   if(t.closest('#addp')){addPersonSheet();return}
   if(t.id=='copy'){const txt=document.querySelector('.mail').innerText;navigator.clipboard?.writeText(txt).then(()=>toast('Email copied'),()=>toast('Copy isn’t allowed here'));return}
-  if(t.id=='reset'){S=upgrade5(upgrade4(upgrade(seed())));save();filter='act';go('dash');toast('Demo data reset');return}
+  if(t.id=='reset'){S=upgrade6(upgrade5(upgrade4(upgrade(seed()))));chat=[];save();filter='act';go('dash');toast('Demo data reset');return}
 });
 document.addEventListener('input',e=>{if(e.target.id=='q')drawPeople(e.target.value);if(['gs','gl','gb','gu'].includes(e.target.id))calcG()});
 document.addEventListener('change',e=>{if(e.target.id=='ge'){const q=person(e.target.value);if(q){$('#gs').value=q.joined;$('#gb').value=basicOf(q);calcG()}}});
@@ -1006,6 +1033,229 @@ DESK.hr.secs[0][1].splice(2,0,['brad','Bradford factor','list']);
 const _badges=badges;badges=function(){const b=_badges();if(R=='hr')b.brad=[S.staff.filter(p=>p.status!='left'&&bf(p.id).score>=S.bfT[1]).length,'o'];return b};
 document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-excl]')){const l=S.leave.find(x=>x.id==b.dataset.excl);if(l){l.excl=!l.excl;save();render();toast(l.excl?'Excluded from the score':'Included in the score')}}},true);
 document.addEventListener('change',e=>{const i=e.target.dataset?.bt;if(i===undefined)return;const v=Math.max(1,+e.target.value||1);S.bfT[+i]=v;S.bfT.sort((a,b)=>a-b);save();render();toast('Trigger points saved')});
+
+/* v6: newsfeed, automations, tickets, attendance, expenses, approval rules, org chart, assistant, reports, integrations */
+Object.assign(ICON,{
+ chat:'<path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 014 13.5z"/>',
+ clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7v5.2l3.4 2" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/>',
+ receipt:'<path d="M6 2.5h12v19l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 11.5h6M9 15h3.5" stroke="var(--card)" stroke-width="1.7" stroke-linecap="round"/>',
+ tree:'<rect x="9" y="2.5" width="6" height="5" rx="1.4"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.4"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.4"/><path d="M12 7.5v4.5M5.5 16.5V12h13v4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ bolt:'<path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z"/>',
+ chart:'<rect x="3.5" y="12" width="4" height="8.5" rx="1"/><rect x="10" y="7" width="4" height="13.5" rx="1"/><rect x="16.5" y="3.5" width="4" height="17" rx="1"/>',
+ plug:'<path d="M8 2.5v5M16 2.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5.5 7.5h13v3.5a6.5 6.5 0 01-5 6.3v4.2h-3v-4.2a6.5 6.5 0 01-5-6.3z"/>',
+ feed:'<rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M7 8.5h10M7 12h10M7 15.5h6" stroke="var(--card)" stroke-width="1.7" stroke-linecap="round"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 114 2c-.9.6-1.6 1.1-1.6 2.2" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.2" fill="var(--card)"/>',
+ rules:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 15h4M14.5 9l1.5 1.5 3-3M14.5 15l1.5 1.5 3-3" fill="none" stroke="var(--card)" stroke-width="1.7" stroke-linecap="round"/>'
+});
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const isWork=d=>{const g=parse(d).getDay();return g!==0&&g!==6};
+function upgrade6(X){
+  if(X.v>=6)return X;
+  const onLeave=(id,d)=>X.leave.some(l=>l.who==id&&l.status=='approved'&&l.from<=d&&l.to>=d);
+  X.att={};
+  for(let o=-6;o<=0;o++){const d=ds(o);if(!isWork(d))continue;X.att[d]={};X.staff.forEach((p,i)=>{if(p.status!='active'&&p.status!='leaving')return;if(onLeave(p.id,d))return;if(o==0&&(p.id=='s5'||p.id=='s7'))return;const late=(i*7+o*3)%11==0||(o==0&&p.id=='s4');const m=late?14+((i*5)%25):40+((i*7+o)%19);const h=late?9:8;X.att[d][p.id]={in:`0${h}:${String(m).padStart(2,'0')}`,out:o==0?'':`${17+(i%2)}:${String((i*11)%60).padStart(2,'0')}`,loc:p.dept=='Operations'?'Warehouse, Al Quoz':'Head office, Business Bay'}})}
+  const P=(by,text,o,extra)=>({id:'p'+X.n++,by,text,at:ds(o),likes:[],acks:[],...extra});
+  X.posts=[P('s10','The office is closed on 1 January for New Year’s Day. Enjoy the break, and see you on the 2nd.',-1,{pin:true,title:'Office closed on New Year’s Day',likes:['s0','s1','s4','s5','s8']}),
+    P('s10','We’ve updated the Code of conduct (version 2) with clearer rules on supplier gifts. Please read and sign it in Mandoob by '+fmtS(ds(10))+'.',-3,{title:'Updated Code of conduct',ack:true,acks:['s0','s1','s3','s4','s8','s10','s11'],link:'conduct'}),
+    P('auto','Please welcome Karim Mansour, who joins the Sales team on '+fmtS(ds(9))+'.',-2,{title:'New joiner',likes:['s8','s2']}),
+    P('auto','Happy work anniversary to Rashid Khan, 8 years with Al Noor Trading.',-4,{title:'Work anniversary',likes:['s4','s5','s6','s7','s11']}),
+    P('s11','Great quarter, team. Sales closed 12% above target and the warehouse shipped every order on time. Thank you all.',-6,{title:'Quarter results',likes:['s0','s1','s2','s3','s8','s9','s10']})];
+  const A=(id,t,trig,act,tags,on)=>({id,t,trig,act,tags,on});
+  X.autos=[A('offboard','Email IT and the PRO when someone is offboarded','Employee marked as leaving','Send email to IT and PRO',['Offboarding','Email'],true),
+    A('newmgr','Tell the team when a new manager joins','New manager added','Post to the team’s newsfeed',['Onboarding','Newsfeed'],false),
+    A('bday','Post a birthday message to the newsfeed','Birthday (employees who opted in)','Post to newsfeed',['Newsfeed','Scheduled'],true),
+    A('prob','Congratulate and draft the confirmation letter when probation ends','Probation completed','Post to newsfeed and draft letter for HR',['Probation','Letters'],true),
+    A('leavepol','Give new hires their country’s default leave policy','Employee added','Assign default leave policy',['Onboarding','Leave'],true),
+    A('visa60','Create a PRO task 60 days before a visa expires','Visa 60 days from expiry','Create renewal task for the PRO',['Renewals','Tasks'],true),
+    A('anniv','Celebrate work anniversaries in the newsfeed','Work anniversary','Post to newsfeed',['Newsfeed','Scheduled'],true),
+    A('exppay','Add approved expenses to the next pay run','Expense approved','Add to next pay run',['Expenses','Payroll'],true),
+    A('polrem','Remind staff every 3 days until a policy is signed','Policy unsigned for 3 days','Send reminder email',['Policies','Email'],false),
+    A('tktsla','Alert HR when a help request is open for 2 days','Help request open 2 days','Email HR',['Help requests','Email'],false)];
+  X.rules=[{id:'r-leave',name:'Leave longer than 5 days',steps:['Line manager','HR'],th:5,unit:'days',on:true},{id:'r-exp',name:'Expenses over AED 1,000',steps:['Line manager','Finance'],th:1000,unit:'AED',on:true},{id:'r-warn',name:'Warning letters',steps:['HR','Owner'],on:true},{id:'r-sal',name:'Salary changes',steps:['HR','Owner'],on:true}];
+  const E=(who,o,merchant,cat,amount,status)=>({id:'e'+X.n++,who,date:ds(o),merchant,cat,amount,status,receipt:true});
+  X.exp=[E('s4',-2,'ENOC Al Quoz','Fuel',180,'pending'),E('s5',-1,'Zuma Dubai','Client meal',320,'pending'),E('s0',-3,'Emirates Airline','Travel',1250,'finance'),E('s7',-5,'RTA Parking','Parking',45,'approved'),E('s2',-9,'Careem','Taxi',85,'paid')];
+  const K=(who,cat,subj,body,status,o,replies)=>({id:'k'+X.n++,who,cat,subj,body,status,on:ds(o),replies:replies||[]});
+  X.tickets=[K('s3','Payroll','Update my bank details','I’ve moved my salary account to a new bank. Please update it before the next payroll.','progress',-2,[{by:'s10',text:'Thanks Priya. Please upload a bank letter showing the new IBAN and we’ll update it.',at:ds(-1)}]),K('s7','Payroll','Question about November payslip','My overtime for the 14th seems to be missing.','open',-1),K('s5','IT and equipment','New laptop charger','My charger stopped working.','resolved',-8,[{by:'s10',text:'A new charger is at reception for you.',at:ds(-7)}])];
+  X.integ={slack:false,teams:true,whatsapp:false,gcal:true,outlook:false,xero:false,qb:false,zoho:false};
+  X.v=6;return X;
+}
+S=upgrade6(S);save();
+const TKST={open:['Open','org'],progress:['In progress','org'],resolved:['Resolved','grn']};
+const EXST={pending:['Waiting for manager','org'],finance:['Waiting for finance','org'],approved:['Approved','grn'],paid:['Paid','grn'],declined:['Declined','red']};
+const backFor=()=>R=='hr'?BACK('more','More'):R=='emp'?BACK('emore','More'):BACK('mdash','Summary');
+const icoTile=k=>tile(k,'acc');
+function attToday(id){return (S.att[TODAY]||{})[id]}
+function attStatus(id){if(offToday().some(l=>l.who==id))return ['On leave','grn'];const a=attToday(id);if(!a)return isWork(TODAY)?['Not clocked in','red']:['Weekend',''];return a.in>'09:00'?['Late · '+a.in,'org']:['In · '+a.in,'grn']}
+function postCard(p,full){const by=p.by=='auto'?null:person(p.by),me=meP().id,liked=p.likes.includes(me),acked=p.acks.includes(me),total=S.staff.filter(x=>x.status!='left').length;
+  return `<article class="post${p.pin?' pin':''}"><div class="ph">${by?av(by):`<span class="av" style="background:none;overflow:hidden">${SEAL}</span>`}<span><b>${by?esc(by.name):'Mandoob'}</b><small>${by?esc(by.role):'Automatic post'} · ${p.at==TODAY?'Today':fmtS(p.at)}${p.pin?' · Pinned':''}</small></span></div>${p.title?`<h3>${esc(p.title)}</h3>`:''}<p>${esc(p.text)}</p>
+  <div class="pa"><button class="react${liked?' on':''}" data-like="${p.id}" aria-pressed="${liked}">♥ ${p.likes.length||''}</button>${p.ack?(R=='hr'?`<span class="ackn">${p.acks.length} of ${total} acknowledged</span>`:acked?'<span class="ackn grn">Acknowledged</span>':`<button class="ackb" data-ack="${p.id}">I’ve read this</button>`):''}${p.link?`<button class="link" data-pol="${p.link}">Open policy</button>`:''}</div></article>`}
+function feedSection(n){const ps=[...S.posts].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at.localeCompare(a.at)).slice(0,n);return `<div class="sec-row"><h3 class="sec">Company news</h3><button class="link" data-go="feed">See all</button></div><div class="feedwrap">${ps.map(p=>postCard(p)).join('')}</div>`}
+let chat=[];
+function answer(q){const t=q.toLowerCase(),me=meP(),pol_=id=>pol(id);
+  if(/leave.*(left|remain|balance|how many)|how many.*leave/.test(t)){const left=Math.max(0,ALLOW-usedAnnual(me.id));return [`You have ${left} days of annual leave left this year, out of ${ALLOW}.`,'Your leave balance']}
+  if(/notice|advance|how early/.test(t))return ['Request annual leave at least two weeks in advance. Sick leave needs a medical certificate from the first day.','Leave policy'];
+  if(/gift|supplier|present/.test(t))return ['You can’t accept gifts worth more than AED 200 without written approval from your manager. Conflicts of interest must be declared to HR.','Code of conduct v2'];
+  if(/visa|emirates id|passport|expir/.test(t)){const d=sorted(S.docs.filter(x=>x.owner==me.id))[0];return d?[`Your next document to renew is your ${d.type.toLowerCase()}, which ${days(d.exp)<0?'expired':'expires'} on ${fmt(d.exp)}. HR and the PRO will remind you before it’s due.`,'Your documents']:['I couldn’t find any documents on your profile.','Your documents']}
+  if(/expense|claim|receipt|reimburs/.test(t))return ['Submit expense claims with the original receipt within 30 days. Claims over AED 500 need your manager’s approval before you spend. Approved claims are paid in the next pay run.','Expenses policy'];
+  if(/salary|pay ?day|paid|payslip/.test(t))return ['Salaries are paid by the 28th of each month through the Wage Protection System. Your payslips are under Payslips in Mandoob.','Employee handbook'];
+  if(/hours|working time|ramadan/.test(t))return ['Normal working hours are 8 hours a day, 5 days a week, with reduced hours during Ramadan. Your manager confirms your shift pattern.','Employee handbook'];
+  if(/sick/.test(t))return ['Report sickness to your manager on the first day and upload a medical certificate in Mandoob under Leave.','Leave policy'];
+  return [null,null]}
+Object.assign(VIEWS,{
+feed(){
+  const ps=[...S.posts].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at.localeCompare(a.at));
+  return `${backFor()}<div class="hdr"><div><h1 class="lt">Newsfeed</h1><p class="lede">News and celebrations at Al Noor Trading</p></div>${R=='hr'?`<button class="plus" id="newpost" aria-label="New post">${PLUS}</button>`:''}</div><div class="feedwrap">${ps.map(p=>postCard(p,true)).join('')}</div>`;
+},
+autos(){
+  const on=S.autos.filter(a=>a.on).length;
+  return `${backFor()}<div class="hdr"><div><h1 class="lt">Automations</h1><p class="lede">${on} running · “when this happens, do that”</p></div><button class="plus" id="newauto" aria-label="Create automation">${PLUS}</button></div>
+  <div class="autogrid">${S.autos.map(a=>`<div class="auto${a.on?' on':''}"><div class="aico">${ICONSVG(a.tags[0])}</div><b>${esc(a.t)}</b><div class="atrig"><span>When</span> ${esc(a.trig)}</div><div class="atrig"><span>Then</span> ${esc(a.act)}</div><div class="atags">${a.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><label class="sw"><input type="checkbox" data-auto="${a.id}"${a.on?' checked':''}><i></i><em>${a.on?'On':'Off'}</em></label></div>`).join('')}</div>
+  <p class="note">Templates only show the rules that fit this company’s country. Saudi-only steps such as exit re-entry permits are hidden for UAE companies.</p>`;
+},
+rules(){
+  return `${backFor()}<h1 class="lt">Approval rules</h1><p class="lede">Who signs off what, in order</p><div class="group">${S.rules.map(r=>`<div class="rule"><div><b>${esc(r.name.replace(/\d[\d,]*/,x=>r.th?(r.unit=='AED'?Number(r.th).toLocaleString('en-US'):r.th):x))}</b><div class="steps">${r.steps.map((s,i)=>`<span>${i+1}. ${esc(s)}</span>`).join('<i>→</i>')}</div>${r.th?`<label class="thr">Applies above <input type="number" min="1" value="${r.th}" data-rth="${r.id}" aria-label="Threshold"> ${r.unit}</label>`:''}</div><label class="sw"><input type="checkbox" data-rule="${r.id}"${r.on?' checked':''}><i></i></label></div>`).join('')}</div><p class="note">Anything below a threshold needs only the first step.</p>`;
+},
+integ(){
+  const L=[['slack','Slack','Post approvals and announcements to channels'],['teams','Microsoft Teams','Leave and approval alerts in Teams'],['whatsapp','WhatsApp Business','Reminders and login codes by WhatsApp'],['gcal','Google Calendar','Show approved leave on team calendars'],['outlook','Outlook Calendar','Show approved leave in Outlook'],['xero','Xero','Send expenses and pay runs to accounting'],['qb','QuickBooks','Send expenses and pay runs to accounting'],['zoho','Zoho Books','Send expenses and pay runs to accounting']];
+  return `${backFor()}<h1 class="lt">Integrations</h1><p class="lede">Connect the tools your team already uses</p><div class="group">${L.map(([k,n,d])=>`<div class="item" style="cursor:default">${icoTile('plug')}<span><span class="t">${n}</span><span class="s">${d}</span></span><span class="tr"><button class="${S.integ[k]?'ghostb':'okb'}" data-integ="${k}">${S.integ[k]?'Connected':'Connect'}</button></span></div>`).join('')}</div><p class="note">Demo only: nothing is really connected.</p>`;
+},
+tickets(){
+  const mine=R!='hr',list=S.tickets.filter(k=>!mine||k.who==meP().id).sort((a,b)=>(a.status=='resolved')-(b.status=='resolved')||b.on.localeCompare(a.on));
+  const row=k=>{const p=person(k.who),[l,c]=TKST[k.status];return `<button class="item" data-tkt="${k.id}">${mine?icoTile('help'):av(p)}<span><span class="t">${esc(k.subj)}</span><span class="s">${mine?'':esc(p.name)+' · '}${esc(k.cat)} · ${fmtS(k.on)}${k.replies.length?` · ${k.replies.length} repl${k.replies.length==1?'y':'ies'}`:''}</span></span><span class="tr"><span class="pill bg-${c} ${c}">${l}</span>${CHEV}</span></button>`};
+  const open=list.filter(k=>k.status!='resolved'),done=list.filter(k=>k.status=='resolved');
+  return `${backFor()}<div class="hdr"><div><h1 class="lt">${mine?'Help requests':'Help desk'}</h1><p class="lede">${mine?'Ask HR anything, and track the answer':`${open.length} open requests from employees`}</p></div>${mine?`<button class="plus" id="newtkt" aria-label="New request">${PLUS}</button>`:''}</div>
+  <h3 class="sec">Open</h3><div class="group">${open.map(row).join('')||'<div class="empty">Nothing open</div>'}</div><h3 class="sec">Resolved</h3><div class="group">${done.map(row).join('')||'<div class="empty">Nothing yet</div>'}</div>`;
+},
+attend(){
+  if(R=='emp'){const me=meP(),wk=Object.keys(S.att).sort().reverse();
+    return `${backFor()}<h1 class="lt">Attendance</h1><p class="lede">Your clock-ins this week</p>${clockCard()}<h3 class="sec">This week</h3><div class="group">${wk.map(d=>{const a=S.att[d][me.id],lv=S.leave.some(l=>l.who==me.id&&l.status=='approved'&&l.from<=d&&l.to>=d);return `<div class="kv"><span>${parse(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</span><span class="${a&&a.in>'09:00'?'org':''}">${lv?'On leave':a?`${a.in} – ${a.out||'now'}`:d==TODAY?'Not yet':'Absent'}</span></div>`}).join('')}</div>`}
+  const ids=(R=='mgr'?teamIds():S.staff.filter(p=>p.status!='left'&&p.status!='onboarding').map(p=>p.id));const c={in:0,late:0,leave:0,none:0};
+  ids.forEach(i=>{const [l]=attStatus(i);if(l=='On leave')c.leave++;else if(l.startsWith('Late'))c.late++;else if(l.startsWith('In'))c.in++;else c.none++});
+  return `${backFor()}<h1 class="lt">Attendance</h1><p class="lede">${T.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} · clock-in by phone, at the office or on site</p>
+  <div class="tiles"><div class="tile2"><span>On time</span><b class="grn">${c.in}</b></div><div class="tile2"><span>Late</span><b class="org">${c.late}</b></div><div class="tile2"><span>On leave</span><b>${c.leave}</b></div><div class="tile2"><span>Not clocked in</span><b class="red">${c.none}</b></div></div>
+  <h3 class="sec">Today</h3><div class="group">${ids.map(i=>{const p=person(i),[l,col]=attStatus(i),a=attToday(i);return `<button class="item" data-person="${p.id}">${av(p)}<span><span class="t">${esc(p.name)}</span><span class="s">${a?esc(a.loc):esc(p.role)}</span></span><span class="tr"><span class="pill bg-${col} ${col}">${l}</span>${CHEV}</span></button>`}).join('')}</div><p class="note">Late after 09:00. Lateness and absences can feed into the pay run and the Bradford factor.</p>`;
+},
+expenses(){
+  const me=meP().id;let list;
+  if(R=='emp')list=S.exp.filter(e=>e.who==me);else if(R=='mgr')list=S.exp.filter(e=>teamIds().includes(e.who)||e.who==me);else list=S.exp;
+  list=[...list].sort((a,b)=>b.date.localeCompare(a.date));
+  const canAct=e=>(R=='mgr'&&e.status=='pending'&&e.who!=me&&teamIds().includes(e.who))||(R=='hr'&&(e.status=='finance'||e.status=='pending'));
+  const row=e=>{const p=person(e.who),[l,c]=EXST[e.status];return `<div class="lrow"><div class="item">${R=='emp'?icoTile('receipt'):av(p)}<span><span class="t">${esc(e.merchant)} · ${aed(e.amount)}</span><span class="s">${R=='emp'?'':esc(p.name)+' · '}${esc(e.cat)} · ${fmtS(e.date)}${e.status=='approved'&&S.autos.find(a=>a.id=='exppay')?.on?' · in next pay run':''}</span></span><span class="tr"><span class="pill bg-${c} ${c}">${l}</span></span></div>${canAct(e)?`<div class="acts"><button class="ok" data-eok="${e.id}">Approve</button><button class="no" data-eno="${e.id}">Decline</button></div>`:''}</div>`};
+  const pend=list.filter(e=>e.status=='pending'||e.status=='finance'),rest=list.filter(e=>!pend.includes(e));
+  return `${backFor()}<div class="hdr"><div><h1 class="lt">Expenses</h1><p class="lede">${R=='emp'?'Snap a receipt, we do the rest':`${pend.length} claim${pend.length==1?'':'s'} waiting`}</p></div>${R!='hr'?`<button class="plus" id="newexp" aria-label="New claim">${PLUS}</button>`:''}</div>
+  <h3 class="sec">Waiting</h3><div class="group">${pend.map(row).join('')||'<div class="empty">Nothing waiting</div>'}</div><h3 class="sec">Done</h3><div class="group">${rest.map(row).join('')||'<div class="empty">No claims yet</div>'}</div><p class="note">Claims over AED ${S.rules.find(r=>r.id=='r-exp').th.toLocaleString('en-US')} need finance approval after the manager.</p>`;
+},
+org(){
+  const names=new Set(S.staff.map(p=>p.name)),live=S.staff.filter(p=>p.status!='left');
+  const node=p=>{const kids=live.filter(x=>x.mgr==p.name);return `<li><button class="onode" data-person="${p.id}">${av(p)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span>${kids.length?`<em>${kids.length}</em>`:''}</button>${kids.length?`<ul>${kids.map(node).join('')}</ul>`:''}</li>`};
+  const roots=live.filter(p=>!names.has(p.mgr));
+  return `${backFor()}<h1 class="lt">Org chart</h1><p class="lede">Built automatically from each person’s line manager</p><ul class="tree">${roots.map(node).join('')}</ul>`;
+},
+ask(){
+  const sug=['How many leave days do I have left?','How much notice do I need for leave?','Can I accept a gift from a supplier?','When does my visa expire?','How do I claim expenses?'];
+  return `${backFor()}<h1 class="lt">Ask HR</h1><p class="lede">Answers from your company’s policies, any time</p>
+  <div class="chat" id="chatlog">${chat.length?'':`<div class="bub ai"><b>Hi ${esc(meP().name.split(' ')[0])}</b>, ask me about leave, pay, documents or company rules. I answer from Al Noor Trading’s own policies.</div>`}${chat.map(m=>`<div class="bub ${m.who}">${esc(m.text)}${m.src?`<small>From: ${esc(m.src)}</small>`:''}${m.fallback?`<button class="link" data-tkfrom="${esc(m.q)}">Send to HR as a help request</button>`:''}</div>`).join('')}</div>
+  <div class="sugs">${sug.map(s=>`<button data-sug="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+  <form id="askf" class="askbar"><input id="askq" placeholder="Ask a question" autocomplete="off" aria-label="Your question"><button class="okb" type="submit">Ask</button></form>
+  <p class="note">Demo: answers come from sample rules. The real version uses Claude with your company’s actual policies and shows where each answer came from.</p>`;
+},
+reports(){
+  const live=S.staff.filter(p=>p.status!='left');const teams={};live.forEach(p=>teams[p.dept]=(teams[p.dept]||0)+1);
+  const tm=Object.entries(teams).sort((a,b)=>b[1]-a[1]),mx=Math.max(...tm.map(x=>x[1]));
+  const months=[...Array(6)].map((_,i)=>{const d=new Date(T.getFullYear(),T.getMonth()-5+i,1);return [d.toLocaleDateString('en-GB',{month:'short'}),iso(d).slice(0,7)]});
+  const sick=months.map(([l,k])=>[l,S.leave.filter(x=>x.type=='Sick'&&x.status=='approved'&&x.from.slice(0,7)==k).reduce((a,x)=>a+span(x.from,x.to),0)]),smx=Math.max(1,...sick.map(x=>x[1]));
+  const due=[[0,30],[31,60],[61,90]].map(([a,b])=>S.docs.filter(d=>days(d.exp)>=a&&days(d.exp)<=b).length);
+  const pols=S.policies.filter(p=>p.man).map(p=>{const {n,s}=polStats(p);return [p.t,Math.round(s/n*100)]});
+  const opsSick=S.leave.filter(x=>x.type=='Sick'&&x.status=='approved'&&person(x.who)?.dept=='Operations'&&x.to>=ds(-364)).reduce((a,x)=>a+span(x.from,x.to),0),allSick=S.leave.filter(x=>x.type=='Sick'&&x.status=='approved'&&x.to>=ds(-364)).reduce((a,x)=>a+span(x.from,x.to),0);
+  const low=pols.sort((a,b)=>a[1]-b[1])[0];
+  const bar=(l,v,max,txt,c)=>`<div class="brow"><span>${esc(l)}</span><div><i style="width:${Math.max(2,v/max*100)}%;background:${c||'var(--blue)'}"></i></div><b>${txt??v}</b></div>`;
+  return `${backFor()}<h1 class="lt">Reports</h1><p class="lede">Al Noor Trading at a glance</p>
+  <div class="aisum">${icoTile('bolt')}<p><b>Summary.</b> Operations accounts for ${opsSick} of ${allSick} sick days in the last 12 months. ${due[0]} documents are due in the next 30 days. The ${esc(low[0].toLowerCase())} is the least signed policy at ${low[1]}%.</p></div>
+  <h3 class="sec">Headcount by team · ${live.length}</h3><div class="group bars">${tm.map(([t,v])=>bar(t,v,mx)).join('')}</div>
+  <h3 class="sec">Sick days by month</h3><div class="group bars">${sick.map(([l,v])=>bar(l,v,smx,v,'var(--org)')).join('')}</div>
+  <h3 class="sec">Documents due</h3><div class="group bars">${bar('0–30 days',due[0],Math.max(...due,1),due[0],'var(--red)')}${bar('31–60 days',due[1],Math.max(...due,1),due[1],'var(--org)')}${bar('61–90 days',due[2],Math.max(...due,1),due[2])}</div>
+  <h3 class="sec">Policy sign-off</h3><div class="group bars">${pols.sort((a,b)=>b[1]-a[1]).map(([t,v])=>bar(t,v,100,v+'%')).join('')}</div>
+  <p class="note">Every report downloads as a spreadsheet in the real version. The summary is written by AI from these figures.</p>`;
+}
+});
+function ICONSVG(tag){const k={Offboarding:'clock',Onboarding:'people',Newsfeed:'feed',Probation:'cal',Renewals:'id',Expenses:'receipt',Policies:'doc','Help requests':'help'}[tag]||'bolt';return `<svg viewBox="0 0 24 24" fill="currentColor">${ICON[k]||ICON.bolt}</svg>`}
+function clockCard(){const me=meP(),a=attToday(me.id),lv=offToday().some(l=>l.who==me.id);
+  if(lv)return `<div class="clock"><div>${icoTile('clock')}<span><b>You’re on leave today</b><small>Enjoy your time off</small></span></div></div>`;
+  if(!isWork(TODAY))return `<div class="clock"><div>${icoTile('clock')}<span><b>It’s the weekend</b><small>Clock-in opens on the next working day</small></span></div></div>`;
+  if(!a)return `<div class="clock"><div>${icoTile('clock')}<span><b>Good to see you</b><small>Head office, Business Bay · you’re inside the office area</small></span></div><button class="bigbtn" id="clockin">Clock in</button></div>`;
+  if(!a.out)return `<div class="clock in"><div>${tile('clock','grn')}<span><b>Clocked in at ${a.in}</b><small>${esc(a.loc)}</small></span></div><button class="bigbtn out" id="clockout">Clock out</button></div>`;
+  return `<div class="clock"><div>${tile('clock','grn')}<span><b>Done for today</b><small>${a.in} – ${a.out}</small></span></div></div>`}
+const _dash6=VIEWS.dash,_mdash6=VIEWS.mdash,_ehome6=VIEWS.ehome,_more6=VIEWS.more,_emore6=VIEWS.emore;
+VIEWS.dash=function(){const ids=S.staff.filter(p=>p.status!='left'&&p.status!='onboarding').map(p=>p.id),inN=ids.filter(i=>attToday(i)).length,ot=S.tickets.filter(k=>k.status!='resolved').length,ex=S.exp.filter(e=>e.status=='finance'||e.status=='pending').length;
+  const tl=(go,ic,n,l)=>`<button class="tile2" data-go="${go}"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON[ic]}</svg></i><b>${n}</b><span>${l}</span></button>`;
+  return _dash6().replace('<h3 class="sec">Off today</h3>',`<div class="tiles">${tl('attend','clock',`${inN}/${ids.length}`,'Clocked in today')}${tl('tickets','help',ot,`Open help request${ot==1?'':'s'}`)}${tl('expenses','receipt',ex,`Expense${ex==1?'':'s'} to approve`)}${tl('autos','bolt',S.autos.filter(a=>a.on).length,'Automations running')}</div>${feedSection(2)}<h3 class="sec">Off today</h3>`)};
+VIEWS.mdash=function(){const ids=teamIds(),pe=S.exp.filter(e=>e.status=='pending'&&ids.includes(e.who));const late=ids.filter(i=>{const a=attToday(i);return a&&a.in>'09:00'}).length,none=ids.filter(i=>attStatus(i)[0]=='Not clocked in').length;
+  const add=`${pe.length?`<h3 class="sec">Expenses to approve</h3><div class="group">${pe.map(e=>{const p=person(e.who);return `<div class="lrow"><div class="item">${av(p)}<span><span class="t">${esc(e.merchant)} · ${aed(e.amount)}</span><span class="s">${esc(p.name)} · ${esc(e.cat)} · ${fmtS(e.date)}</span></span><span class="tr"></span></div><div class="acts"><button class="ok" data-eok="${e.id}">Approve</button><button class="no" data-eno="${e.id}">Decline</button></div></div>`}).join('')}</div>`:''}<div class="sec-row"><h3 class="sec">Attendance today</h3><button class="link" data-go="attend">See all</button></div><div class="group"><div class="kv"><span>Late</span><span class="${late?'org':''}">${late}</span></div><div class="kv"><span>Not clocked in</span><span class="${none?'red':''}">${none}</span></div></div>`;
+  return _mdash6().replace('<h3 class="sec">Waiting for you</h3>',add+'<h3 class="sec">Waiting for you</h3>')+feedSection(2)};
+VIEWS.ehome=function(){let h=_ehome6();h=h.replace('<div class="tiles">',clockCard()+'<div class="tiles">');h=h.replace('Upload document</button></div>',`Upload document</button></div><div class="qa"><button id="newexp"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.receipt}</svg></i>Claim expense</button><button data-go="ask"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.chat}</svg></i>Ask HR</button><button id="newtkt"><i><svg viewBox="0 0 24 24" fill="currentColor">${ICON.help}</svg></i>Get help</button></div>`);return h+feedSection(3)};
+VIEWS.more=function(){const r=(go,ic,t,s)=>`<button class="item" data-go="${go}">${tile(ic,'acc')}<span><span class="t">${t}</span><span class="s">${s}</span></span><span class="tr">${CHEV}</span></button>`;
+  return _more6().replace('<h3 class="sec">People tools</h3>',`<h3 class="sec">Engage</h3><div class="group">${r('feed','feed','Newsfeed','Announcements and celebrations')}${r('org','tree','Org chart','Who reports to whom')}${r('tickets','help','Help desk',`${S.tickets.filter(k=>k.status!='resolved').length} open requests`)}${r('ask','chat','Ask HR assistant','AI answers from your policies')}</div><h3 class="sec">Operations</h3><div class="group">${r('attend','clock','Attendance','Clock-ins, late, absent')}${r('expenses','receipt','Expenses','Claims and approvals')}${r('reports','chart','Reports','Headcount, absence, renewals, sign-off')}</div><h3 class="sec">Automation</h3><div class="group">${r('autos','bolt','Automations',`${S.autos.filter(a=>a.on).length} running`)}${r('rules','rules','Approval rules','Who signs off what')}${r('integ','plug','Integrations','Slack, Teams, Xero and more')}</div><h3 class="sec">People tools</h3>`)};
+VIEWS.emore=function(){const r=(go,ic,t,s)=>`<button class="item" data-go="${go}">${tile(ic,'acc')}<span><span class="t">${t}</span><span class="s">${s}</span></span><span class="tr">${CHEV}</span></button>`;
+  return _emore6().replace('<h3 class="sec">My stuff</h3><div class="group">',`<h3 class="sec">Work</h3><div class="group">${r('feed','feed','Newsfeed','Company news')}${r('attend','clock','Attendance','Clock in and your week')}${r('expenses','receipt','Expenses','Claim with a photo of the receipt')}${r('tickets','help','Help requests','Ask HR for anything')}${r('ask','chat','Ask HR assistant','Instant answers from company policies')}${r('org','tree','Org chart','Who’s who')}</div><h3 class="sec">My stuff</h3><div class="group">`)};
+DESK.hr.secs.splice(0,0,['Engage',[['feed','Newsfeed','feed'],['org','Org chart','tree'],['tickets','Help desk','help'],['ask','Ask HR assistant','chat']]],['Operations',[['attend','Attendance','clock'],['expenses','Expenses','receipt'],['reports','Reports','chart']]]);
+DESK.hr.secs.splice(DESK.hr.secs.length-1,0,['Automation',[['autos','Automations','bolt'],['rules','Approval rules','rules'],['integ','Integrations','plug']]]);
+DESK.mgr.secs.unshift(['Team tools',[['feed','Newsfeed','feed'],['attend','Attendance','clock'],['expenses','Expenses','receipt'],['org','Org chart','tree'],['ask','Ask HR assistant','chat']]]);
+DESK.emp.secs.unshift(['Work',[['feed','Newsfeed','feed'],['attend','Attendance','clock'],['expenses','Expenses','receipt'],['tickets','Help requests','help'],['ask','Ask HR','chat'],['org','Org chart','tree']]]);
+NARROW.push('ask','feed');
+const _badges6=badges;badges=function(){const b=_badges6(),me=meP()?.id;if(R=='hr'){b.tickets=S.tickets.filter(k=>k.status=='open').length;b.expenses=[S.exp.filter(e=>e.status=='finance'||e.status=='pending').length,'o'];b.attend=[S.staff.filter(p=>p.status=='active'&&attStatus(p.id)[0]=='Not clocked in').length,'o']}if(R=='mgr')b.expenses=S.exp.filter(e=>e.status=='pending'&&teamIds().includes(e.who)).length;if(R=='emp')b.tickets=[S.tickets.filter(k=>k.who==me&&k.status!='resolved'&&k.replies.length).length,'o'];return b};
+const RECEIPTS=[{m:'ENOC Al Quoz',cat:'Fuel',amt:215,c:'#0E8F6B'},{m:'Careem',cat:'Taxi',amt:64,c:'#34c759'},{m:'Al Ghurair Stationery',cat:'Office supplies',amt:138,c:'#af52de'}];
+function expSheet(){
+  sheet(`<h2>New expense claim</h2><p class="who">Snap the receipt and we’ll read it. Try a sample receipt.</p><div class="rcpts">${RECEIPTS.map((r,i)=>`<button data-rcpt="${i}"><svg viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" rx="8" fill="#fbfbfd"/><rect width="120" height="26" rx="8" fill="${r.c}"/><text x="10" y="17" font-size="9" fill="#fff" font-family="system-ui" font-weight="600">RECEIPT · SAMPLE</text><g fill="#d1d1d6"><rect x="10" y="40" width="70" height="6" rx="3"/><rect x="10" y="54" width="90" height="6" rx="3"/><rect x="10" y="68" width="60" height="6" rx="3"/><rect x="10" y="96" width="100" height="1"/></g><text x="10" y="120" font-size="11" fill="#1d1d1f" font-family="system-ui" font-weight="700">AED ${r.amt}.00</text></svg><span>${esc(r.m)}</span></button>`).join('')}</div>
+  <div id="rstage"></div>
+  <div class="group"><div class="field"><label for="xm">Merchant</label><input id="xm" placeholder="Where you spent"></div><div class="field"><label for="xc">Category</label><select id="xc">${['Fuel','Taxi','Parking','Travel','Client meal','Office supplies','Other'].map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><label for="xa">Amount (AED)</label><input id="xa" type="number" min="1" step="0.01" inputmode="decimal"></div><div class="field"><label for="xd">Date</label><input id="xd" type="date" value="${TODAY}"></div></div>
+  <p class="note" id="xe" style="color:var(--red)"></p><button class="cta" data-ok>Submit to ${esc(meP().mgr)}</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{
+    const rb=e.target.closest('[data-rcpt]');if(rb){const r=RECEIPTS[+rb.dataset.rcpt],st=m.querySelector('#rstage');st.innerHTML='<div class="scanline">Reading receipt…</div>';setTimeout(()=>{if(!document.body.contains(st))return;st.innerHTML='<div class="scanline done">✓ Merchant, amount and date found</div>';m.querySelector('#xm').value=r.m;m.querySelector('#xc').value=r.cat;m.querySelector('#xa').value=r.amt;['#xm','#xc','#xa','#xd'].forEach(s=>m.querySelector(s).closest('.field').classList.add('ai'))},900);return}
+    if(!e.target.closest('[data-ok]'))return;const mm=m.querySelector('#xm').value.trim(),a=+m.querySelector('#xa').value;if(!mm||!(a>0)){m.querySelector('#xe').textContent='Add the merchant and amount, or scan a receipt.';return}
+    const x={id:'e'+S.n++,who:meP().id,date:m.querySelector('#xd').value||TODAY,merchant:mm,cat:m.querySelector('#xc').value,amount:a,status:'pending',receipt:true};S.exp.push(x);save();close();go('expenses');toast(`Claim sent to ${esc(meP().mgr)}`,()=>{S.exp=S.exp.filter(y=>y!==x)});
+  },'[data-rcpt]');
+}
+function tktSheet(pre){
+  sheet(`<h2>New help request</h2><p class="who">HR gets it straight away. You’ll see their reply here.</p><div class="group"><div class="field"><label for="kc">Topic</label><select id="kc">${['Payroll','Documents and visas','Leave','IT and equipment','Policies','Other'].map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><label for="ks">Subject</label><input id="ks" placeholder="In a few words" value="${esc(pre||'')}"></div><div class="field" style="grid-template-columns:1fr;align-items:start"><label for="kb">Details</label><textarea id="kb" rows="3" placeholder="What do you need?"></textarea></div></div><p class="note" id="ke" style="color:var(--red)"></p><button class="cta" data-ok>Send to HR</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{
+    if(!e.target.closest('[data-ok]'))return;const s=m.querySelector('#ks').value.trim();if(!s){m.querySelector('#ke').textContent='Add a subject first.';return}
+    const k={id:'k'+S.n++,who:meP().id,cat:m.querySelector('#kc').value,subj:s,body:m.querySelector('#kb').value.trim(),status:'open',on:TODAY,replies:[]};S.tickets.push(k);save();close();go('tickets');toast('Sent to HR',()=>{S.tickets=S.tickets.filter(y=>y!==k)});
+  },'#ks');
+}
+function tktView(id){const k=S.tickets.find(x=>x.id==id);if(!k)return;const p=person(k.who),hr=R=='hr';
+  sheet(`<div style="display:flex;gap:12px;align-items:center">${av(p)}<div><h2>${esc(k.subj)}</h2><p class="who" style="margin:2px 0 0">${esc(p.name)} · ${esc(k.cat)} · ${fmt(k.on)}</p></div></div>${k.body?`<div class="group" style="margin-top:12px"><p style="margin:0;padding:14px 16px">${esc(k.body)}</p></div>`:''}${k.replies.map(r=>`<div class="reply"><b>${esc(nm(r.by))}</b> · ${fmtS(r.at)}<p>${esc(r.text)}</p></div>`).join('')}
+  ${hr?`<h3 class="sec">Status</h3><div class="seg">${Object.entries(TKST).map(([s,[l]])=>`<button data-kst="${s}" aria-pressed="${k.status==s}">${l}</button>`).join('')}</div><div class="group" style="margin-top:10px"><div class="field" style="grid-template-columns:1fr;align-items:start"><label for="kr">Reply</label><textarea id="kr" rows="2" placeholder="Write a reply to ${esc(p.name.split(' ')[0])}"></textarea></div></div><button class="cta" data-ok>Save</button>`:''}<button class="cta alt" data-x>Close</button>`,(e,m,close)=>{
+    const sb=e.target.closest('[data-kst]');if(sb){m.querySelectorAll('[data-kst]').forEach(x=>x.setAttribute('aria-pressed',x==sb));return}
+    if(!e.target.closest('[data-ok]'))return;const t=m.querySelector('#kr').value.trim(),ns=m.querySelector('[data-kst][aria-pressed=true]')?.dataset.kst||k.status;if(t)k.replies.push({by:meP().id,text:t,at:TODAY});k.status=ns;save();close();render();toast(t?`Reply sent to ${esc(p.name)}`:'Status updated')},'[data-x]');}
+function postSheet(){const teams=[...new Set(S.staff.map(p=>p.dept))].filter(x=>x&&x!='—');
+  sheet(`<h2>New post</h2><p class="who">Share news with the company or a team.</p><div class="group"><div class="field"><label for="pt">Title</label><input id="pt" placeholder="Optional"></div><div class="field" style="grid-template-columns:1fr;align-items:start"><label for="pb">Message</label><textarea id="pb" rows="4" placeholder="What’s happening?"></textarea></div><div class="field"><label for="pa">Audience</label><select id="pa"><option>Everyone</option>${teams.map(t=>`<option>${esc(t)} team</option>`).join('')}</select></div></div><label class="chkrow"><input type="checkbox" id="ppin"><span>Pin to the top</span></label><label class="chkrow"><input type="checkbox" id="pack"><span>Ask everyone to confirm they’ve read it</span></label><p class="note" id="pe2" style="color:var(--red)"></p><button class="cta" data-ok>Post</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{
+    if(!e.target.closest('[data-ok]'))return;const b=m.querySelector('#pb').value.trim();if(!b){m.querySelector('#pe2').textContent='Write a message first.';return}
+    const p={id:'p'+S.n++,by:meP().id,title:m.querySelector('#pt').value.trim(),text:b,at:TODAY,likes:[],acks:[],pin:m.querySelector('#ppin').checked,ack:m.querySelector('#pack').checked,aud:m.querySelector('#pa').value};S.posts.push(p);save();close();go('feed');toast('Posted',()=>{S.posts=S.posts.filter(x=>x!==p)})},'#pb');}
+function autoSheet(){const T1=['Employee added','Employee marked as leaving','Probation completed','Document 30 days from expiry','Leave approved','Expense approved','Policy published','Birthday','Work anniversary','Help request opened'],C1=['Everyone','UAE staff only','DIFC staff only','Operations team','Sales team','Managers only'],A1=['Send email to HR','Send email to the PRO','Notify the line manager','Post to newsfeed','Create a task','Start a checklist','Message on Slack or Teams','Draft a letter'];
+  const sel=(id,l,o)=>`<div class="field"><label for="${id}">${l}</label><select id="${id}">${o.map(x=>`<option>${x}</option>`).join('')}</select></div>`;
+  sheet(`<h2>Create an automation</h2><p class="who">When this happens, for these people, do that.</p><div class="group">${sel('at','When',T1)}${sel('ac','For',C1)}${sel('aa','Then',A1)}</div><button class="cta" data-ok>Turn on</button><button class="cta alt" data-x>Cancel</button>`,(e,m,close)=>{
+    if(!e.target.closest('[data-ok]'))return;const t=m.querySelector('#at').value,c=m.querySelector('#ac').value,a=m.querySelector('#aa').value;const x={id:'a'+S.n++,t:`${a} when: ${t.toLowerCase()}`,trig:t+(c!='Everyone'?` · ${c}`:''),act:a,tags:['Custom'],on:true};S.autos.unshift(x);save();close();render();toast('Automation is on',()=>{S.autos=S.autos.filter(y=>y!==x)})},'#at');}
+function askQ(q){q=q.trim();if(!q)return;const [a,src]=answer(q);chat.push({who:'me',text:q});chat.push(a?{who:'ai',text:a,src}:{who:'ai',text:'I couldn’t find that in your company’s policies.',fallback:true,q});render();const l=$('#chatlog');if(l)l.lastElementChild?.scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.scrim'))return;let b;
+  if(b=e.target.closest('[data-like]')){e.stopImmediatePropagation();const p=S.posts.find(x=>x.id==b.dataset.like),me=meP().id;p.likes=p.likes.includes(me)?p.likes.filter(x=>x!=me):[...p.likes,me];save();render();return}
+  if(b=e.target.closest('[data-ack]')){const p=S.posts.find(x=>x.id==b.dataset.ack);if(!p.acks.includes(meP().id))p.acks.push(meP().id);save();render();toast('Thanks, HR can see you’ve read it');return}
+  if(e.target.closest('#newpost')){postSheet();return}
+  if(e.target.closest('#newauto')){autoSheet();return}
+  if(e.target.closest('#newexp')){e.stopImmediatePropagation();expSheet();return}
+  if(e.target.closest('#newtkt')){e.stopImmediatePropagation();tktSheet();return}
+  if(b=e.target.closest('[data-tkt]')){tktView(b.dataset.tkt);return}
+  if(b=e.target.closest('[data-tkfrom]')){tktSheet(b.dataset.tkfrom);return}
+  if(b=e.target.closest('[data-sug]')){askQ(b.dataset.sug);return}
+  if(b=e.target.closest('[data-integ]')){const k=b.dataset.integ;S.integ[k]=!S.integ[k];save();render();toast(S.integ[k]?'Connected (demo)':'Disconnected');return}
+  if(b=e.target.closest('[data-eok],[data-eno]')){const x=S.exp.find(y=>y.id==(b.dataset.eok||b.dataset.eno)),old=x.status;if(b.dataset.eno)x.status='declined';else{const r=S.rules.find(y=>y.id=='r-exp');x.status=(x.status=='pending'&&R!='hr'&&r.on&&x.amount>r.th)?'finance':'approved'}save();render();toast(x.status=='finance'?'Approved · now with finance':x.status=='approved'?'Approved':'Declined',()=>{x.status=old});return}
+  if(e.target.id=='clockin'){S.att[TODAY]=S.att[TODAY]||{};S.att[TODAY][meP().id]={in:nowHM(),out:'',loc:'Head office, Business Bay'};save();render();toast('Clocked in at '+nowHM());return}
+  if(e.target.id=='clockout'){const a=attToday(meP().id);if(a){a.out=nowHM();save();render();toast('Clocked out at '+a.out)}return}
+},true);
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset?.auto){const a=S.autos.find(x=>x.id==t.dataset.auto);a.on=t.checked;save();render();toast(a.on?'Automation on':'Automation off');return}
+  if(t.dataset?.rule){const r=S.rules.find(x=>x.id==t.dataset.rule);r.on=t.checked;save();render();return}
+  if(t.dataset?.rth){const r=S.rules.find(x=>x.id==t.dataset.rth);r.th=Math.max(1,+t.value||r.th);save();render();toast('Rule updated');return}
+});
+document.addEventListener('submit',e=>{if(e.target.id=='askf'){e.preventDefault();const i=$('#askq');askQ(i.value);}},true);
 
 render();
 }
